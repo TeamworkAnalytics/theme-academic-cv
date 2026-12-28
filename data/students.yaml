@@ -22,7 +22,7 @@
   link_label: CoLAM directory
   supervisors:
   - name: Sadia Nawaz
-    url: https://supervisorconnect.it.monash.edu/index.php/supervisors/sadia-nawaz
+    url: https://research.monash.edu/en/persons/sadia-nawaz/
   - name: Levin Kuhlmann
     url: https://research.monash.edu/en/persons/levin-kuhlmann/
   - name: David Dowe
@@ -37,7 +37,7 @@
   link_label: LinkedIn
   supervisors:
   - name: Dragan Gašević
-    url: https://der.monash.edu/dragan-gasevic/
+    url: https://www.ai.hku.hk/people/academic-staff/dgasevic/
 
 - name: Ayesha Amin
   year: 0
@@ -50,7 +50,7 @@
   - name: Yi-Shan Tsai
     url: https://research.monash.edu/en/persons/yi-shan-tsai/
   - name: Sadia Nawaz
-    url: https://supervisorconnect.it.monash.edu/index.php/supervisors/sadia-nawaz
+    url: https://research.monash.edu/en/persons/sadia-nawaz/
 
 - name: Haya Alajlan
   year: 0
@@ -89,7 +89,7 @@
   - name: Yi-Shan Tsai
     url: https://research.monash.edu/en/persons/yi-shan-tsai/
   - name: Dragan Gašević
-    url: https://der.monash.edu/dragan-gasevic/
+    url: https://www.ai.hku.hk/people/academic-staff/dgasevic/
 
 - name: Norah Alshareef
   year: 0
@@ -161,9 +161,9 @@
   link_label: CoLAM directory
   supervisors:
   - name: Sadia Nawaz
-    url: https://supervisorconnect.it.monash.edu/index.php/supervisors/sadia-nawaz
+    url: https://research.monash.edu/en/persons/sadia-nawaz/
   - name: Dragan Gašević
-    url: https://der.monash.edu/dragan-gasevic/
+    url: https://www.ai.hku.hk/people/academic-staff/dgasevic/
 
 - name: Yuchen Liu
   year: 0
@@ -174,7 +174,7 @@
   link_label: LinkedIn
   supervisors:
   - name: Sadia Nawaz
-    url: https://supervisorconnect.it.monash.edu/index.php/supervisors/sadia-nawaz
+    url: https://research.monash.edu/en/persons/sadia-nawaz/
 
 - name: Zainab Zaid
   year: 0
@@ -218,7 +218,7 @@
   link_label: Personal site
   supervisors:
   - name: Dragan Gašević
-    url: https://der.monash.edu/dragan-gasevic/
+    url: https://www.ai.hku.hk/people/academic-staff/dgasevic/
   - name: Zachari Swiecki
     url: https://zachariswiecki.com/index.html
   - name: Vanessa Echeverria
@@ -233,7 +233,7 @@
   link_label: FLoRA team
   supervisors:
   - name: Dragan Gašević
-    url: https://der.monash.edu/dragan-gasevic/
+    url: https://www.ai.hku.hk/people/academic-staff/dgasevic/
   - name: Vanessa Echeverria
     url: https://vanessaecheverria.net/
 
@@ -246,7 +246,7 @@
   link_label: LinkedIn
   supervisors:
   - name: Dragan Gašević
-    url: https://der.monash.edu/dragan-gasevic/
+    url: https://www.ai.hku.hk/people/academic-staff/dgasevic/
   - name: Yi-Shan Tsai
     url: https://research.monash.edu/en/persons/yi-shan-tsai/
 
@@ -259,7 +259,7 @@
   link_label: University profile
   supervisors:
   - name: Dragan Gašević
-    url: https://der.monash.edu/dragan-gasevic/
+    url: https://www.ai.hku.hk/people/academic-staff/dgasevic/
   - name: Yi-Shan Tsai
     url: https://research.monash.edu/en/persons/yi-shan-tsai/
 
@@ -272,7 +272,7 @@
   link_label: University profile
   supervisors:
   - name: Dragan Gašević
-    url: https://der.monash.edu/dragan-gasevic/
+    url: https://www.ai.hku.hk/people/academic-staff/dgasevic/
 
 - name: Gloria Fernandez Nieto
   year: 2022
