@@ -74,12 +74,10 @@ work:
 
 ## About me
 
-¡Hola! I’m Roberto, a Maayan man from Maayab Country. I’m Mexican, with Peninsular Mayan and other Mesoamerican, Iberian and North/West African heritage.
-
-Since 2010, I’ve lived and worked on the lands of the Wurundjeri and Boonwurrung peoples of the Kulin Nation in Melbourne and the Gadigal people of the Eora Nation in Sydney. I acknowledge the Traditional Owners of these lands and their enduring connections to Country, knowledge and community.
+Bix túun a beel? (How is your path?) I’m Roberto, a Maayan man from Maayab Country. I’m Mexican, with Peninsular Mayan and other Mesoamerican, Iberian and North/West African heritage. This is my personal website. Since 2010, I’ve lived and worked either on the lands of the Gadigal people of the Eora Nation in Sydney or the Wurundjeri and Boonwurrung peoples of the Kulin Nation in Melbourne and  I acknowledge the Traditional Owners of these lands and their enduring connections to Country, knowledge and community.
 
 I’m an Associate Professor of Learning Analytics and AI in Education at Monash University and Co-Director of the [Centre for Learning Analytics at Monash (CoLAM)](https://www.monash.edu/colam).
 
 My interest in how people learn together goes back to my PhD at the University of Sydney. Working in a human–computer interaction (HCI) lab, I studied how computer-supported collaborative learning (CSCL) could help students work together face to face.
 
-Today, I design AI-powered learning analytics systems and study how people use them in classrooms and healthcare settings. My work in human-centred AI brings together sensing technologies, data visualisation and data storytelling. I’m particularly interested in how these tools can help students learn together, teachers teach together in the same classroom and healthcare professionals from different disciplines coordinate care.
+Today, I design AI-powered learning analytics systems and study how people use them in classrooms and healthcare settings. My work in human-centred (and more-then-human) AI brings together sensing technologies, data visualisation and data storytelling.
