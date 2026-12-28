@@ -1,125 +1,105 @@
 ---
-# Leave the homepage title empty to use the site title
-title: ""
-date: 2022-10-24
+title: "Roberto Martinez-Maldonado"
+summary: "Human-centred AI in education, multimodal learning analytics and collaborative learning at Monash University."
 type: landing
-
 design:
-  # Default section spacing
-  spacing: "6rem"
+  spacing: "4rem"
 
 sections:
+  # The portrait and About Me text live in content/authors/admin/.
   - block: resume-biography-3
+    id: about
     content:
-      # Choose a user profile to display (a folder name within `content/authors/`)
       username: admin
       text: ""
-      # Show a call-to-action button under your biography? (optional)
       button:
-        text: Download CV
-        url: uploads/resume.pdf
-    design:
-      css_class: dark
-      background:
-        color: black
-        image:
-          # Add your image background to `assets/media/`.
-          filename: stacked-peaks.svg
-          filters:
-            brightness: 1.0
-          size: cover
-          position: center
-          parallax: false
-  - block: markdown
-    content:
-      title: '📚 My Research'
-      subtitle: ''
-      text: |-
-        Use this area to speak to your mission. I'm a research scientist in the Moonshot team at DeepMind. I blog about machine learning, deep learning, and moonshots.
+        text: View publications
+        url: /publication/
 
-        I apply a range of qualitative and quantitative methods to comprehensively investigate the role of science and technology in the economy.
-        
-        Please reach out to collaborate 😃
+  - block: markdown
+    id: research
+    content:
+      title: Research
+      text: |-
+        **How can AI help people learn from one another?** In a classroom, two teachers may share responsibility for a lesson. In a simulated emergency, a clinical team has to coordinate care in seconds. In both settings, much of what people do together is difficult to recall afterwards.
+
+        I work with educators and learners to design ways of revisiting these moments. For example, a team can use a visual account of who spoke and where people stood to discuss how they shared information, whose contributions went unheard and what they might do differently next time.
+
+        [Centre for Learning Analytics at Monash](https://www.monash.edu/colam) · [Google Scholar](https://scholar.google.com/citations?user=sWXrhB0AAAAJ) · [ORCID](https://orcid.org/0000-0002-8375-1816)
     design:
       columns: '1'
+
+  - block: markdown
+    id: projects
+    content:
+      title: Current projects
+      text: |-
+        **Helping students use feedback**  
+        How can AI help learners interpret feedback and decide what to do next? This project brings together Monash and Deakin universities to investigate how feedback analytics can support those decisions.  
+        *Australian Research Council · Discovery Project DP260100263 · 2026–2028*
+
+        **Debriefing after simulated emergencies**  
+        We investigate how AI can help clinical teams revisit their coordination during resuscitation simulations in their own workplace.  
+        *Laerdal Foundation · 2026–2028*
+
+        **Preparing teachers for AI in schools**  
+        What do Australian teachers need to make informed decisions about AI in their classrooms? This project brings together researchers from Monash, Adelaide and Newcastle.  
+        *Australian Research Council · Discovery Project DP240100484 · 2024–2027*
+    design:
+      columns: '1'
+
+  # This list updates automatically. No featured papers are required.
   - block: collection
     id: papers
     content:
-      title: Featured Publications
-      filters:
-        folders:
-          - publication
-        featured_only: true
-    design:
-      view: article-grid
-      columns: 2
-  - block: collection
-    content:
-      title: Recent Publications
-      text: ""
+      title: Recent publications
+      text: '[Browse all publications](/publication/)'
+      count: 5
+      order: desc
       filters:
         folders:
           - publication
         exclude_featured: false
     design:
       view: citation
-  - block: collection
+
+  - block: markdown
     id: talks
     content:
-      title: Recent & Upcoming Talks
-      filters:
-        folders:
-          - event
+      title: Selected keynotes
+      text: |-
+        **Can We Design Reciprocal Human-AI Interactions? Reimagining AI through Human-Computer Interaction, Education, and Indigenous Knowledges**  
+        11th Mexican International Conference on Human-Computer Interaction · Ensenada, Mexico · October 2026
+
+        **Using AI to Optimise Teamwork in Healthcare**  
+        Monash University Data Science and AI Summit · Melbourne, Australia · November 2025
+
+        **Generative AI with Pedagogical Purpose: Interfaces that Teach, not just Respond**  
+        32nd International Conference on Systems Engineering (JINIS) · Arequipa, Peru · November 2025
     design:
-      view: article-grid
-      columns: 1
-  - block: collection
+      columns: '1'
+
+  - block: markdown
+    id: supervision
+    content:
+      title: Doctoral supervision
+      text: |-
+        I supervise doctoral research in multimodal learning analytics, human-centred design and data storytelling. I’m particularly interested in how people learn together in classrooms and professional settings.
+
+        If you’re considering a PhD, I’d be interested to hear about a learning situation you know well, the question it raises for you and how you might investigate it.
+
+        [Contact me through Monash University](https://research.monash.edu/en/persons/roberto-martinez-maldonado)
+    design:
+      columns: '1'
+
+  - block: markdown
     id: news
     content:
-      title: Recent News
-      subtitle: ''
-      text: ''
-      # Page type to display. E.g. post, talk, publication...
-      page_type: post
-      # Choose how many pages you would like to display (0 = all pages)
-      count: 5
-      # Filter on criteria
-      filters:
-        author: ""
-        category: ""
-        tag: ""
-        exclude_featured: false
-        exclude_future: false
-        exclude_past: false
-        publication_type: ""
-      # Choose how many pages you would like to offset by
-      offset: 0
-      # Page order: descending (desc) or ascending (asc) date.
-      order: desc
-    design:
-      # Choose a layout view
-      view: date-title-summary
-      # Reduce spacing
-      spacing:
-        padding: [0, 0, 0, 0]
-  - block: cta-card
-    demo: true # Only display this section in the Hugo Blox Builder demo site
-    content:
-      title: 👉 Build your own academic website like this
+      title: Highlights
       text: |-
-        This site is generated by Hugo Blox Builder - the FREE, Hugo-based open source website builder trusted by 250,000+ academics like you.
+        **June 2026** · I became Co-Director of the [Centre for Learning Analytics at Monash](https://www.monash.edu/colam), having previously served as Deputy Director.
 
-        <a class="github-button" href="https://github.com/HugoBlox/hugo-blox-builder" data-color-scheme="no-preference: light; light: light; dark: dark;" data-icon="octicon-star" data-size="large" data-show-count="true" aria-label="Star HugoBlox/hugo-blox-builder on GitHub">Star</a>
-
-        Easily build anything with blocks - no-code required!
-        
-        From landing pages, second brains, and courses to academic resumés, conferences, and tech blogs.
-      button:
-        text: Get Started
-        url: https://hugoblox.com/templates/
+        **CHI 2026** · Our paper [Novobo](https://doi.org/10.1145/3772318.3791469), on how teachers learn from one another by teaching an AI agent, received a Best Paper Award.
     design:
-      card:
-        # Card background color (CSS class)
-        css_class: "bg-primary-700"
-        css_style: ""
+      columns: '1'
 ---
