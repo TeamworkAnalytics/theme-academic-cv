@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{ $years := .RegularPagesRecursive.GroupByDate "2006" "desc" }}
+<style>
+.pub-years{max-width:54rem;margin:auto;padding:3rem 1.25rem 6rem}
+.pub-years h1{font-size:2.3rem;font-weight:700;line-height:1.25}
+.pub-years nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:1.5rem 0}
+.pub-years a{text-decoration:underline;text-underline-offset:.2em}
+.pub-years h2{font-weight:700;font-size:1.6rem;margin:2rem 0 .5rem;scroll-margin-top:7rem}
+.pub-years article{padding:1.2rem 0;border-top:1px solid #8899aa55}
+.pub-years h3{font-weight:600;font-size:1.15rem;line-height:1.45}
+.pub-years p{margin-top:.45rem;line-height:1.55}
+.pub-years small{display:inline-block;background:#fbebbd;color:#634407;border-radius:4px;font-size:.78rem;font-weight:600;padding:.12rem .5rem;vertical-align:middle}
+.pub-years .pub-links{display:flex;gap:1rem;font-size:.9rem}
+</style>
+<div class="pub-years">
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+<nav aria-label="Publication years">{{ range $years }}<a href="#y{{ .Key }}">{{ .Key }} ({{ len .Pages }})</a>{{ end }}</nav>
+{{ range $years }}
+<h2 id="y{{ .Key }}">{{ .Key }}</h2>
+{{ range .Pages }}
+<article>
+<h3><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if .Params.featured }} <small>★ Featured</small>{{ end }}</h3>
+{{ with .Params.authors }}<p>{{ range $i, $author := . }}{{ if $i }}, {{ end }}{{ with site.GetPage (printf "/authors/%s" $author) }}{{ .Title }}{{ else }}{{ $author }}{{ end }}{{ end }}</p>{{ end }}
+{{ with .Params.publication }}<p>{{ . | markdownify }}</p>{{ end }}
+<div class="pub-links">
+{{ with .Params.doi }}<a href="{{ if hasPrefix . "http" }}{{ . }}{{ else }}https://doi.org/{{ . }}{{ end }}">DOI</a>{{ end }}
+{{ with .Resources.GetMatch "cite.bib" }}<a href="{{ .RelPermalink }}" download>BibTeX</a>{{ end }}
+{{ with .Params.url_pdf }}<a href="{{ . }}">PDF</a>{{ else }}{{ with .Resources.GetMatch "*.pdf" }}<a href="{{ .RelPermalink }}">PDF</a>{{ end }}{{ end }}
+</div>
+</article>
+{{ end }}
+{{ end }}
+</div>
+{{ end }}
