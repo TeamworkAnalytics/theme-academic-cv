@@ -29,4 +29,32 @@
     --bio-size: 1.0625rem;
   }
 }
+
+/* Bio links and social icons. */
+:is(#about, .blox-resume-biography-3, #section-resume-biography-3) {
+  --bio-link: #A34E34;
+  --bio-hover: #78341F;
+}
+.dark :is(#about, .blox-resume-biography-3, #section-resume-biography-3), :is(#about, .blox-resume-biography-3, #section-resume-biography-3).dark, [data-theme="dark"] :is(#about, .blox-resume-biography-3, #section-resume-biography-3) {
+  --bio-link: #F1AC87;
+  --bio-hover: #FFD1B4;
+}
+:is(#about, .blox-resume-biography-3, #section-resume-biography-3) a[href]:not([class*="bg-"],.btn,[role="button"]) {
+  color: var(--bio-link) !important;
+  text-underline-offset: .22em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
+  transition: color .18s ease;
+}
+:is(#about, .blox-resume-biography-3, #section-resume-biography-3) a[href]:not([class*="bg-"],.btn,[role="button"]) :is(span,svg,h3) {
+  color: inherit !important;
+}
+:is(#about, .blox-resume-biography-3, #section-resume-biography-3) a[href]:not([class*="bg-"],.btn,[role="button"]):is(:hover,:focus-visible) {
+  color: var(--bio-hover) !important;
+  text-decoration-line: underline;
+}
+:is(#about, .blox-resume-biography-3, #section-resume-biography-3) a[href]:focus-visible {
+  outline: 2px solid var(--bio-link);
+  outline-offset: 4px;
+}
 </style>
