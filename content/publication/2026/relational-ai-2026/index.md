@@ -22,7 +22,7 @@ tags:
 - AI in education
 - Participatory design
 - Indigenous worldviews
-featured: true
+featured: false
 links:
 - name: Preprint
   url: https://arxiv.org/abs/2604.19099
