@@ -1,0 +1,32 @@
+<style>
+/* Biography only. Adjust the two desktop values here. */
+:is(#about, .blox-resume-biography-3, #section-resume-biography-3) {
+  --portrait-size: 240px;
+  --bio-size: 1.125rem;
+}
+:is(#about, .blox-resume-biography-3, #section-resume-biography-3) :is(img.avatar, img[src*="avatar"], img[alt="Roberto Martinez-Maldonado"]) {
+  width: var(--portrait-size) !important;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-inline: auto;
+}
+:is(#about, .blox-resume-biography-3, #section-resume-biography-3) :is(.relative, .avatar-wrapper):has(> img[src*="avatar"]):not(:has(h2,h3)) {
+  width: var(--portrait-size) !important;
+  max-width: 100%;
+  height: auto !important;
+  margin-inline: auto;
+}
+:is(#about, .blox-resume-biography-3, #section-resume-biography-3) :is(.prose p, .article-style p, .bio-text p, p:where(:not(#profile *))) {
+  font-size: var(--bio-size) !important;
+  line-height: 1.7 !important;
+}
+@media (max-width: 767px) {
+  :is(#about, .blox-resume-biography-3, #section-resume-biography-3) {
+    --portrait-size: 190px;
+    --bio-size: 1.0625rem;
+  }
+}
+</style>

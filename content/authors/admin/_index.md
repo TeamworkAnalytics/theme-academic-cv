@@ -11,7 +11,14 @@ organizations:
   url: https://research.monash.edu/en/persons/roberto-martinez-maldonado
 - name: Co-Director, Centre for Learning Analytics at Monash
   url: https://www.monash.edu/colam
+- name: Department of Data Science and Artificial Intelligence (DSAI)
+  url: https://www.monash.edu/it/dsai
+- name: Faculty of Information Technology (FIT)
+  url: https://www.monash.edu/it
 profiles:
+- icon: brands/linkedin
+  url: https://www.linkedin.com/in/robertoresearch/
+  label: LinkedIn
 - icon: academicons/google-scholar
   url: https://scholar.google.com/citations?user=sWXrhB0AAAAJ
   label: Google Scholar
