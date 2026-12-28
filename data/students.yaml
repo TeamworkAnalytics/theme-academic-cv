@@ -1,0 +1,336 @@
+# Copy this example below the comments and remove the leading # and space.
+# Use 0 for current students or a four-digit completion year for graduates.
+# Your role goes in role. List only the other supervisors under supervisors.
+# Links are optional. Use supervisors: [] if you are the sole supervisor.
+#
+# - name: "Student Name"
+#   year: 0
+#   topic: "Research topic"
+#   university: "Monash University"
+#   role: "Main supervisor"
+#   url: ""
+#   supervisors:
+#     - name: "Supervisor Name"
+#       url: ""
+
+- name: Afnan Alsyahi
+  year: 0
+  topic: How teaching teams move and use classroom space
+  university: Monash University
+  role: Main supervisor
+  url: https://www.monash.edu/colam/people
+  link_label: CoLAM directory
+  supervisors:
+  - name: Sadia Nawaz
+    url: https://supervisorconnect.it.monash.edu/index.php/supervisors/sadia-nawaz
+  - name: Levin Kuhlmann
+    url: https://research.monash.edu/en/persons/levin-kuhlmann/
+  - name: David Dowe
+    url: https://users.monash.edu/~dld/
+
+- name: Ariel Jin
+  year: 0
+  topic: Student agency and AI literacy in human–AI collaboration
+  university: Monash University
+  role: Main supervisor
+  url: https://au.linkedin.com/in/yueqiao-ariel-jin-07086ab8
+  link_label: LinkedIn
+  supervisors:
+  - name: Dragan Gašević
+    url: https://der.monash.edu/dragan-gasevic/
+
+- name: Ayesha Amin
+  year: 0
+  topic: AI and feedback literacy
+  university: Monash University
+  role: Co-supervisor
+  url: https://www.monash.edu/colam/people
+  link_label: CoLAM directory
+  supervisors:
+  - name: Yi-Shan Tsai
+    url: https://research.monash.edu/en/persons/yi-shan-tsai/
+  - name: Sadia Nawaz
+    url: https://supervisorconnect.it.monash.edu/index.php/supervisors/sadia-nawaz
+
+- name: Haya Alajlan
+  year: 0
+  topic: Multimodal analytics for team teaching
+  university: Monash University
+  role: Main supervisor
+  url: https://au.linkedin.com/in/haya-alajlan-7a4522216
+  link_label: LinkedIn
+  supervisors:
+  - name: Yi-Shan Tsai
+    url: https://research.monash.edu/en/persons/yi-shan-tsai/
+
+- name: Jackie Foo
+  year: 0
+  topic: AI and feedback literacy
+  university: Monash University
+  role: Co-supervisor
+  url: https://www.linkedin.com/in/jfoo0031
+  link_label: LinkedIn
+  supervisors:
+  - name: Yi-Shan Tsai
+    url: https://research.monash.edu/en/persons/yi-shan-tsai/
+  - name: Phill Dawson
+    url: https://philldawson.com/
+  - name: Mike Phillips
+    url: https://research.monash.edu/en/persons/michael-phillips/
+
+- name: Mikaela Milesi
+  year: 0
+  topic: Using data comics and generative AI to reflect on healthcare simulations
+  university: Monash University
+  role: Main supervisor
+  url: https://www.polyfeed.com.au/team/
+  link_label: PolyFeed team
+  supervisors:
+  - name: Yi-Shan Tsai
+    url: https://research.monash.edu/en/persons/yi-shan-tsai/
+  - name: Dragan Gašević
+    url: https://der.monash.edu/dragan-gasevic/
+
+- name: Norah Alshareef
+  year: 0
+  topic: Self-regulation in writing from multiple sources
+  university: Monash University
+  role: Co-supervisor
+  url: https://www.monash.edu/colam/people
+  link_label: CoLAM directory
+  supervisors:
+  - name: Yi-Shan Tsai
+    url: https://research.monash.edu/en/persons/yi-shan-tsai/
+
+- name: Richard Pedley
+  year: 0
+  topic: Feedback and teacher dashboards for scientific reasoning
+  university: Monash University
+  role: Co-supervisor
+  url: https://www.kokirilab.co.nz/research
+  link_label: PhD project
+  supervisors:
+  - name: Yi-Shan Tsai
+    url: https://research.monash.edu/en/persons/yi-shan-tsai/
+
+- name: Sachini Samaraweera
+  year: 0
+  topic: AI analysis of team communication in healthcare simulations
+  university: Monash University
+  role: Co-supervisor
+  url: https://dblp1.uni-trier.de/pid/434/0894.html
+  link_label: DBLP
+  supervisors:
+  - name: Anuja Dharmaratne
+    url: https://research.monash.edu/en/persons/anuja-thimali-dharmaratne/
+
+- name: Sean Groth
+  year: 0
+  topic: Children’s digital rights in education policy
+  university: University of Newcastle, Australia
+  role: Co-supervisor
+  url: https://www.newcastle.edu.au/profile/sean-groth
+  link_label: University profile
+  supervisors:
+  - name: Erica Southgate
+    url: https://ericasouthgateonline.wordpress.com/about-me/
+  - name: Maarten de Laat
+    url: https://researchers.adelaide.edu.au/profile/maarten.delaat
+
+- name: Victor Manuel Corza
+  year: 0
+  topic: Privacy and ethics in visualising students’ thinking and emotions
+  university: Universidad Nacional Autónoma de México
+  role: Co-supervisor
+  url: https://web.siia.unam.mx/siia-publico/c/busqueda_individual.php?id=101644
+  link_label: University profile
+  supervisors:
+  - name: Jimena Olveres
+    url: https://www.die.unam.mx/info-pa.php?depto=seniales&nombre=JimenaOlveres
+  - name: Boris Escalante
+    url: https://www.die.unam.mx/info-pa.php?depto=seniales&nombre=BorisEscalante
+
+- name: Xiaoxuan Liu
+  year: 0
+  topic: Teachers’ skills in evaluating AI-generated outputs
+  university: Monash University
+  role: Main supervisor
+  url: https://www.monash.edu/colam/people
+  link_label: CoLAM directory
+  supervisors:
+  - name: Sadia Nawaz
+    url: https://supervisorconnect.it.monash.edu/index.php/supervisors/sadia-nawaz
+  - name: Dragan Gašević
+    url: https://der.monash.edu/dragan-gasevic/
+
+- name: Yuchen Liu
+  year: 0
+  topic: Visualising classroom data and analysing team teaching
+  university: Monash University
+  role: Main supervisor
+  url: https://au.linkedin.com/in/yuchen-liu-54935825a
+  link_label: LinkedIn
+  supervisors:
+  - name: Sadia Nawaz
+    url: https://supervisorconnect.it.monash.edu/index.php/supervisors/sadia-nawaz
+
+- name: Zainab Zaid
+  year: 0
+  topic: Video analytics in healthcare simulations
+  university: Monash University
+  role: Main supervisor
+  url: https://www.monash.edu/colam/people
+  link_label: CoLAM directory
+  supervisors:
+  - name: Yi-Shan Tsai
+    url: https://research.monash.edu/en/persons/yi-shan-tsai/
+
+- name: Ruchi Sembey
+  year: 2026
+  topic: AI and virtual reality for inclusive computing education
+  university: Monash University
+  role: Main supervisor
+  url: https://research.monash.edu/en/persons/ruchi-sembey/
+  link_label: University profile
+  supervisors:
+  - name: John Grundy
+    url: https://research.monash.edu/en/persons/john-grundy/
+
+- name: Bhagya Gangoda Gamachchige
+  year: 2026
+  topic: Feedback analytics to support teachers and students
+  university: Monash University
+  role: Co-supervisor
+  url: https://acmwasiapacific.acm.org/monash-from-research-to-reality-muawic26/
+  link_label: ACM event
+  supervisors:
+  - name: Yi-Shan Tsai
+    url: https://research.monash.edu/en/persons/yi-shan-tsai/
+
+- name: Riordan Alfredo
+  year: 2025
+  topic: Co-designing AI-powered learning analytics with educators and students
+  university: Monash University
+  role: Main supervisor
+  url: https://rioalfredo.com/about-me/
+  link_label: Personal site
+  supervisors:
+  - name: Dragan Gašević
+    url: https://der.monash.edu/dragan-gasevic/
+  - name: Zachari Swiecki
+    url: https://zachariswiecki.com/index.html
+  - name: Vanessa Echeverria
+    url: https://vanessaecheverria.net/
+
+- name: Linxuan Zhao
+  year: 2025
+  topic: Multimodal analysis of team communication in healthcare simulations
+  university: Monash University
+  role: Main supervisor
+  url: https://www.floraengine.org/home/team
+  link_label: FLoRA team
+  supervisors:
+  - name: Dragan Gašević
+    url: https://der.monash.edu/dragan-gasevic/
+  - name: Vanessa Echeverria
+    url: https://vanessaecheverria.net/
+
+- name: Flora Jin
+  year: 2025
+  topic: Helping students interpret and use feedback
+  university: Monash University
+  role: Co-supervisor
+  url: https://au.linkedin.com/in/flora-jin
+  link_label: LinkedIn
+  supervisors:
+  - name: Dragan Gašević
+    url: https://der.monash.edu/dragan-gasevic/
+  - name: Yi-Shan Tsai
+    url: https://research.monash.edu/en/persons/yi-shan-tsai/
+
+- name: Stanislav Pozdniakov
+  year: 2024
+  topic: How teachers interpret learning analytics dashboards
+  university: Monash University
+  role: Main supervisor
+  url: https://eecs.uq.edu.au/profile/10316/stanislav-pozdniakov
+  link_label: University profile
+  supervisors:
+  - name: Dragan Gašević
+    url: https://der.monash.edu/dragan-gasevic/
+  - name: Yi-Shan Tsai
+    url: https://research.monash.edu/en/persons/yi-shan-tsai/
+
+- name: Lixiang Yan
+  year: 2023
+  topic: Spatial patterns of interaction in face-to-face learning
+  university: Monash University
+  role: Main supervisor
+  url: https://www.ioe.tsinghua.edu.cn/en/info/1238/1231.htm
+  link_label: University profile
+  supervisors:
+  - name: Dragan Gašević
+    url: https://der.monash.edu/dragan-gasevic/
+
+- name: Gloria Fernandez Nieto
+  year: 2022
+  topic: Automating data storytelling for team learning
+  university: University of Technology Sydney
+  role: Main supervisor
+  url: https://gloriafer18.github.io/
+  link_label: Personal site
+  supervisors:
+  - name: Simon Buckingham Shum
+    url: https://simon.buckinghamshum.net/
+  - name: Kirsty Kitto
+    url: https://www.uib.no/finn-ansatte/kirsty.kitto
+
+- name: Evelyn Palominos
+  year: 2022
+  topic: Learning from mistakes in nursing simulations
+  university: University of Technology Sydney
+  role: Co-supervisor
+  url: https://au.linkedin.com/in/evelynpalominos
+  link_label: LinkedIn
+  supervisors:
+  - name: Tamara Power
+    url: https://au.linkedin.com/in/tamarajpower
+  - name: Tracy Levett-Jones
+    url: https://profiles.uts.edu.au/tracy.levett-jones
+
+- name: Carlos G. Prieto-Alvarez
+  year: 2020
+  topic: Involving students and teachers in learning analytics design
+  university: University of Technology Sydney
+  role: Co-supervisor
+  url: https://cic.uts.edu.au/congratulations-dr-carlos-prieto-alvarez-learning-analytics-co-design-phd/
+  link_label: UTS announcement
+  supervisors:
+  - name: Simon Buckingham Shum
+    url: https://simon.buckinghamshum.net/
+  - name: Theresa Anderson
+    url: https://cic.uts.edu.au/events/theresa-anderson-building-responsible-ai/
+
+- name: Vanessa Echeverria
+  year: 2020
+  topic: Using multimodal data to give teams feedback
+  university: University of Technology Sydney
+  role: Co-supervisor
+  url: https://vanessaecheverria.net/
+  link_label: Personal site
+  supervisors:
+  - name: Simon Buckingham Shum
+    url: https://simon.buckinghamshum.net/
+
+- name: Augusto Santos
+  year: 2019
+  topic: Motion sensors for assessing rhythm in dance education
+  university: University of Sydney
+  role: Co-supervisor
+  url: https://au.linkedin.com/in/augusto-dias-pereira-dos-santos
+  link_label: LinkedIn
+  supervisors:
+  - name: Kalina Yacef
+    url: https://profiles.sydney.edu.au/kalina.yacef/about
+  - name: Lian Loke
+    url: https://www.lianloke.com/bio.html

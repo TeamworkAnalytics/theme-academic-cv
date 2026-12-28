@@ -1,0 +1,53 @@
+{{ define "main" }}
+<style>#phdteam{max-width:1040px;margin:auto;background:#faf6ef;color:#392e29;padding:clamp(14px,3vw,30px);border-radius:20px;font:17px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+#phdteam *{box-sizing:border-box}
+#phdteam :is(h1,h2,h3,p){margin:0;color:inherit;line-height:1.32}
+#phdteam h1{font:normal clamp(30px,4vw,44px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:4px 0 10px}
+#phdteam h2{font:normal 32px Georgia,serif;margin:22px 0 10px;scroll-margin-top:105px}
+#phdteam .intro p,#phdteam .end p{max-width:86ch}
+#phdteam a{color:#933e27;text-decoration:underline;text-underline-offset:3px}
+#phdteam a:hover{color:#652a1c;text-decoration-thickness:2px}
+#phdteam a:focus-visible{outline:3px solid #955439;outline-offset:4px}
+#phdteam section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px}
+#phdteam article{background:#fffefa;border:1px solid #e3dace;border-radius:12px;padding:11px 16px;min-width:0}
+#phdteam h3{font-size:19px;font-weight:650}
+#phdteam h3 a{text-decoration:none;display:block}
+#phdteam h3 a:hover{text-decoration:underline}
+#phdteam small{display:inline-block;font:600 12px system-ui;color:#415945;background:#e9efe5;border-radius:5px;padding:4px 7px;vertical-align:middle}
+#phdteam article p{font-size:15px;color:#62554c;margin-top:3px}
+#phdteam article p:last-child{border-top:1px solid #ede6de;margin-top:6px;padding-top:6px;color:#392e29}
+#phdteam h4,#phdteam .intro strong{color:#90432b;font:700 15px system-ui;letter-spacing:.09em;text-transform:uppercase;margin:22px 0 10px}
+#phdteam .end{margin-top:16px;border-top:1px solid #dccfc1;padding-top:4px}
+#phdteam .end a{display:inline-block;margin-top:12px}
+#phdteam article .topic{color:#392e29;font-size:16px}
+#phdteam article{break-inside:avoid}
+#phdteam article h3 a{display:inline}
+#phdteam article p:last-child a{text-decoration:none}
+#phdteam article p:last-child a:hover{text-decoration:underline}
+</style>
+<div id="phdteam">
+<div class="intro"><strong>Research supervision</strong>
+<h1>PhD students and graduates</h1>
+<p>How do people learn together, and what can technology help them notice? I work with doctoral researchers who explore these questions in classrooms, healthcare simulations and other places where people learn from one another.</p>
+</div>
+
+{{ $all := site.Data.students }}
+{{ $current := sort (where $all "year" 0) "name" "asc" }}
+{{ $past := sort (where $all "year" "gt" 0) "year" "desc" }}
+{{ range $i, $group := slice $current $past }}
+{{ if eq $i 0 }}<h2 id="current">Current PhD students · {{ len $group }}</h2>
+{{ else }}<h2 id="graduates">PhD graduates · {{ len $group }}</h2>{{ end }}
+<section>
+{{ range $group }}
+<article>
+<h3>{{ if .year }}<small>{{ .year }}</small> {{ end }}{{ if .url }}<a title="{{ .link_label | default "Profile" }} ↗" href="{{ .url }}">{{ .name }} ↗</a>{{ else }}{{ .name }}{{ end }}</h3>
+{{ with .topic }}<p class="topic">{{ . }}</p>{{ end }}
+<p>{{ .university }}</p>
+<p><b>{{ .role }}</b>{{ with .supervisors }} with {{ range $j, $person := . }}{{ if $j }}, {{ end }}{{ if $person.url }}<a href="{{ $person.url }}">{{ $person.name }}</a>{{ else }}{{ $person.name }}{{ end }}{{ end }}{{ end }}</p>
+</article>
+{{ end }}
+</section>
+{{ end }}
+<div class="end"><h2 id="enquiries">Considering a PhD?</h2>
+<p><a href="mailto:Roberto.MartinezMaldonado@monash.edu">Email me</a> about a learning situation you know well, the question it raises and how you might investigate it.</p></div></div>
+{{ end }}
