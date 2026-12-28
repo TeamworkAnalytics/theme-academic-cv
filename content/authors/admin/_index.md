@@ -28,9 +28,9 @@ profiles:
 - icon: academicons/orcid
   url: https://orcid.org/0000-0002-8375-1816
   label: ORCID
-# - icon: flickr
-#   url: https://flickr.com/people/okinal/
-#   label: My photography on Flickr
+ - icon: flickr
+   url: https://flickr.com/people/okinal/
+   label: My photography on Flickr
 interests:
 - Human-centred AI in education
 - Multimodal learning analytics
