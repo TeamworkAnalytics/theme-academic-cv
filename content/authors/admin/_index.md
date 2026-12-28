@@ -16,6 +16,9 @@ organizations:
 - name: Faculty of Information Technology (FIT)
   url: https://www.monash.edu/it
 profiles:
+- icon: at-symbol
+  url: mailto:Roberto.MartinezMaldonado@monash.edu
+  label: Email me at Monash
 - icon: brands/linkedin
   url: https://www.linkedin.com/in/robertoresearch/
   label: LinkedIn
@@ -25,6 +28,9 @@ profiles:
 - icon: academicons/orcid
   url: https://orcid.org/0000-0002-8375-1816
   label: ORCID
+# - icon: flickr
+#   url: https://flickr.com/people/okinal/
+#   label: My photography on Flickr
 interests:
 - Human-centred AI in education
 - Multimodal learning analytics
@@ -66,10 +72,14 @@ work:
   date_end: '2015-01-01'
 ---
 
-## About Me
+## About me
 
-Roberto Martinez-Maldonado is a Mexican man with Peninsular Mayan and other Mesoamerican, Iberian, and North/West African heritage.
+¡Hola! I’m Roberto, a Maayan man from Maayab Country. I’m Mexican, with Peninsular Mayan and other Mesoamerican, Iberian and North/West African heritage.
 
-He has lived and worked for more than 16 years on the lands of the Wurundjeri and Boonwurrung peoples of the Kulin Nation (Melbourne), and those of the Gadigal Peoples of the Eora Nation (Sydney), and he acknowledges the Traditional Owners of these lands and their enduring connections to Country, knowledge, and community.
+Since 2010, I’ve lived and worked on the lands of the Wurundjeri and Boonwurrung peoples of the Kulin Nation in Melbourne and the Gadigal people of the Eora Nation in Sydney. I acknowledge the Traditional Owners of these lands and their enduring connections to Country, knowledge and community.
 
-His research in Human-Centred AI in Education and Learning Analytics focuses on supporting human–human interaction in physical learning spaces through sensing technologies, AI, data visualisation, and data storytelling.
+I’m an Associate Professor of Learning Analytics and AI in Education at Monash University and Co-Director of the [Centre for Learning Analytics at Monash (CoLAM)](https://www.monash.edu/colam).
+
+My interest in how people learn together goes back to my PhD at the University of Sydney. Working in a human–computer interaction (HCI) lab, I studied how computer-supported collaborative learning (CSCL) could help students work together face to face.
+
+Today, I design AI-powered learning analytics systems and study how people use them in classrooms and healthcare settings. My work in human-centred AI brings together sensing technologies, data visualisation and data storytelling. I’m particularly interested in how these tools can help students learn together, teachers teach together in the same classroom and healthcare professionals from different disciplines coordinate care.
