@@ -5,7 +5,7 @@ first_name: Roberto
 last_name: Martinez-Maldonado
 superuser: true
 highlight_name: true
-role: Associate Professor of Artificial Intelligence in Education and Human-Centred Learning Technologies
+role: Associate Professor of Learning Analytics and AI in Education
 organizations:
 - name: Monash University
   url: https://research.monash.edu/en/persons/roberto-martinez-maldonado
