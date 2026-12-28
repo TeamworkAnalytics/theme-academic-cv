@@ -86,6 +86,8 @@ sections:
       text: |-
         I supervise doctoral research in multimodal learning analytics, human-centred design and data storytelling. I’m particularly interested in how people learn together in classrooms and professional settings.
 
+        [**Meet my current PhD students**](/supervision/#current) · [PhD graduates](/supervision/#graduates)
+
         If you’re considering a PhD, I’d be interested to hear about a learning situation you know well, the question it raises for you and how you might investigate it.
 
         [Contact me through Monash University](https://research.monash.edu/en/persons/roberto-martinez-maldonado)
