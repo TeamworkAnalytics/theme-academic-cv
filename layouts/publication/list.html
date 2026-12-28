@@ -1,35 +1,152 @@
 {{ define "main" }}
 {{ $years := .RegularPagesRecursive.GroupByDate "2006" "desc" }}
 <style>
-.pub-years{max-width:54rem;margin:auto;padding:3rem 1.25rem 6rem}
-.pub-years h1{font-size:2.3rem;font-weight:700;line-height:1.25}
-.pub-years nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:1.5rem 0}
-.pub-years a{text-decoration:underline;text-underline-offset:.2em}
-.pub-years h2{font-weight:700;font-size:1.6rem;margin:2rem 0 .5rem;scroll-margin-top:7rem}
-.pub-years article{padding:1.2rem 0;border-top:1px solid #8899aa55}
-.pub-years h3{font-weight:600;font-size:1.15rem;line-height:1.45}
-.pub-years p{margin-top:.45rem;line-height:1.55}
-.pub-years small{display:inline-block;background:#fbebbd;color:#634407;border-radius:4px;font-size:.78rem;font-weight:600;padding:.12rem .5rem;vertical-align:middle}
-.pub-years .pub-links{display:flex;gap:1rem;font-size:.9rem}
+#rm-pubs{--ink:#382e29;--sub:#675a51;--clay:#99452d;--deep:#74341f;--paper:#fffdf9;--sand:#f8f3eb;--edge:#dfd3c5;--sage:#405b4b;--leaf:#e9efe6;--rose:#f7e4d9;--gold:#775016;--wheat:#f8edcf;color:var(--ink);max-width:1080px;margin:auto;padding:clamp(28px,5vw,72px) clamp(16px,4vw,48px) 6rem;font:400 16px/1.55 system-ui,sans-serif;text-align:left}
+.dark #rm-pubs,[data-theme="dark"] #rm-pubs{--ink:#f5ece0;--sub:#cfc1b4;--clay:#f3aa86;--deep:#ffd3b9;--paper:#282420;--sand:#332c28;--edge:#59493f;--sage:#b5d8bf;--leaf:#293c32;--rose:#4b3026;--gold:#f4cf80;--wheat:#45381f}
+#rm-pubs *{box-sizing:border-box}
+#rm-pubs [hidden]{display:none!important}
+#rm-pubs :is(h1,h2,h3,p,form,article){margin:0}
+#rm-pubs :is(a,button){cursor:pointer;text-decoration:none;transition:background-color .16s,color .16s}
+#rm-pubs :focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+#rm-pubs .rp-kicker{font-size:.76rem;letter-spacing:.15em;color:var(--clay);font-weight:700;text-transform:uppercase}
+#rm-pubs h1{font:normal clamp(2.5rem,6vw,4.4rem)/1.13 Georgia,serif;letter-spacing:-.04em;margin:.35rem 0 1.5rem;color:var(--ink)}
+#rm-pubs form{background:var(--sand);padding:1.15rem;border-radius:14px;border:1px solid var(--edge)}
+#rm-pubs .rp-grid{display:grid;grid-template-columns:1fr 2.3fr 1.55fr;gap:.9rem;margin:.85rem 0}
+#rm-pubs label{display:block;font-size:.85rem;font-weight:650;color:var(--ink);min-width:0}
+#rm-pubs :is(input[type=search],select){display:block;font:400 1rem/1.3 system-ui;color:var(--ink);background-color:var(--paper);padding:.68rem .8rem;border-radius:7px;border:1px solid var(--edge);width:100%;margin-top:.28rem;min-height:45px}
+#rm-pubs select{padding-right:2rem;appearance:auto;background-image:none}
+#rm-pubs input::placeholder{color:var(--sub);opacity:.9}
+#rm-pubs .rp-tools,#rm-pubs .rp-actions,#rm-pubs .rp-meta,#rm-pubs .rp-topics{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+#rm-pubs .rp-tools{justify-content:space-between;gap:.8rem}
+#rm-pubs .rp-tools label{display:flex;align-items:center;gap:.5rem;cursor:pointer}
+#rm-pubs input[type=checkbox]{accent-color:var(--clay);width:17px;height:17px}
+#rm-pubs button{background:none;border:0;color:var(--clay);font:600 .87rem/1.45 system-ui;padding:.25rem}
+#rm-pubs .rp-tools button:hover{text-decoration:underline}
+#rm-pubs .rp-status{margin:1.1rem 0;color:var(--sub);font-size:.93rem}
+#rm-pubs section{scroll-margin-top:7rem}
+#rm-pubs h2{display:flex;gap:.85rem;align-items:baseline;font:normal 2.15rem Georgia,serif;color:var(--clay);padding:1.35rem 0 .6rem;border-bottom:2px solid var(--clay)}
+#rm-pubs h2 span{font:500 .85rem system-ui;color:var(--sub)}
+#rm-pubs article{padding:1.5rem 0 1.6rem;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}
+#rm-pubs .rp-meta{color:var(--sub);font-size:.79rem;font-weight:650}
+#rm-pubs .rp-badge{display:inline-flex;align-items:center;gap:.38rem;padding:.18rem .62rem;border-radius:6px;color:var(--gold);background:var(--wheat)}
+#rm-pubs .rp-nom{color:var(--sage);background:var(--leaf)}
+#rm-pubs .rp-mention{color:var(--clay);background:var(--rose)}
+#rm-pubs h3{font:600 clamp(1.18rem,2.5vw,1.4rem)/1.35 system-ui;letter-spacing:-.02em;margin:.45rem 0}
+#rm-pubs h3 a{color:var(--ink)}
+#rm-pubs h3 a:hover{color:var(--clay);text-decoration:underline;text-underline-offset:4px}
+#rm-pubs .rp-authors{font-size:.95rem}
+#rm-pubs .rp-venue{color:var(--sub);font-size:.94rem;font-style:italic;margin:.28rem 0 .8rem}
+#rm-pubs .rp-topics{gap:.3rem .45rem}
+#rm-pubs .rp-topics button{font:500 .78rem system-ui;background:var(--leaf);color:var(--sage);border-radius:5px;padding:.32rem .54rem;text-align:left}
+#rm-pubs .rp-topics button:is(:hover,[aria-pressed=true]){background:var(--sage);color:var(--leaf)}
+#rm-pubs .rp-actions{margin-top:1rem}
+#rm-pubs .rp-actions a{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .72rem;min-height:35px;border-radius:7px;border:1px solid var(--clay);color:var(--clay);font-size:.83rem;font-weight:650}
+#rm-pubs .rp-actions a:first-child,#rm-pubs .rp-actions a:hover{color:var(--paper);background:var(--clay)}
+#rm-pubs .rp-actions a:first-child:hover{background:var(--deep)}
+#rm-pubs .rp-actions a[download]::before{content:"↓"}
+#rm-pubs .rp-empty{background:var(--sand);padding:2rem;border-radius:10px}
+@media(max-width:720px){#rm-pubs .rp-grid{grid-template-columns:1fr;gap:.6rem}#rm-pubs form{padding:.85rem}#rm-pubs .rp-actions a{min-height:40px}#rm-pubs .rp-kicker{font-size:.68rem}}
 </style>
-<div class="pub-years">
-<h1>{{ .Title }}</h1>
-{{ .Content }}
-<nav aria-label="Publication years">{{ range $years }}<a href="#y{{ .Key }}">{{ .Key }} ({{ len .Pages }})</a>{{ end }}</nav>
+<div id="rm-pubs">
+<div class="rp-kicker">Roberto Martinez-Maldonado</div>
+<h1>Publications</h1>
+<form hidden>
+<label>Search publications<input type="search" name="query" placeholder="Title, author, venue, keyword or DOI" autocomplete="off"></label>
+<div class="rp-grid">
+<label>Year<select name="year"><option value="">All years</option></select></label>
+<label>Research topic<select name="topic"><option value="">All topics</option></select></label>
+<label>Publication type<select name="kind"><option value="">All types</option></select></label>
+</div>
+<div class="rp-tools"><label><input type="checkbox" name="awards"> Awards, mentions and nominations only</label><button type="reset">Clear filters</button></div>
+</form>
+<p class="rp-status" role="status" aria-live="polite"></p>
+<p class="rp-empty" hidden>No publications match this combination. Try a broader search or clear the filters.</p>
+<!-- entries -->
 {{ range $years }}
-<h2 id="y{{ .Key }}">{{ .Key }}</h2>
+<section id="y{{ .Key }}" data-year="{{ .Key }}">
+<h2>{{ .Key }} <span>{{ len .Pages }}</span></h2>
 {{ range .Pages }}
-<article>
-<h3><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if .Params.featured }} <small>★ Featured</small>{{ end }}</h3>
-{{ with .Params.authors }}<p>{{ range $i, $author := . }}{{ if $i }}, {{ end }}{{ with site.GetPage (printf "/authors/%s" $author) }}{{ .Title }}{{ else }}{{ $author }}{{ end }}{{ end }}</p>{{ end }}
-{{ with .Params.publication }}<p>{{ . | markdownify }}</p>{{ end }}
-<div class="pub-links">
-{{ with .Params.doi }}<a href="{{ if hasPrefix . "http" }}{{ . }}{{ else }}https://doi.org/{{ . }}{{ end }}">DOI</a>{{ end }}
-{{ with .Resources.GetMatch "cite.bib" }}<a href="{{ .RelPermalink }}" download>BibTeX</a>{{ end }}
+{{ $paper := . }}
+<article data-type="{{ with .Params.publication_types }}{{ index . 0 }}{{ end }}" data-doi="{{ .Params.doi }}">
+<div class="rp-meta"><span class="rp-kind">{{ with .Params.publication_types }}{{ index . 0 }}{{ end }}</span>
+{{ range .Params.awards }}<span class="rp-badge">{{ . }}</span>{{ end }}
+{{ if .Params.featured }}<span>Featured</span>{{ end }}</div>
+<h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+<p class="rp-authors">{{ range $i,$a := .Params.authors }}{{ if $i }}, {{ end }}{{ if or (eq $a "admin") (eq $a "Roberto Martinez-Maldonado") }}<strong>Roberto Martinez-Maldonado</strong>{{ else }}{{ $a }}{{ end }}{{ end }}</p>
+<div class="rp-venue">{{ with .Params.publication }}{{ . | markdownify }}{{ end }}</div>
+<div class="rp-topics">{{ range .Params.tags }}<button type="button">{{ . }}</button>{{ end }}</div>
+<div class="rp-actions">
 {{ with .Params.url_pdf }}<a href="{{ . }}">PDF</a>{{ else }}{{ with .Resources.GetMatch "*.pdf" }}<a href="{{ .RelPermalink }}">PDF</a>{{ end }}{{ end }}
-</div>
-</article>
+{{ with .Params.doi }}<a href="{{ if hasPrefix . "http" }}{{ . }}{{ else }}https://doi.org/{{ . }}{{ end }}">DOI</a>{{ end }}
+{{ range .Params.links }}{{ if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}{{ end }}
+{{ with .Resources.GetMatch "cite.bib" }}<a href="{{ .RelPermalink }}" download="{{ $paper.Title | urlize }}.bib">BibTeX</a>{{ end }}
+</div></article>
 {{ end }}
+</section>
 {{ end }}
+<!-- end entries -->
 </div>
+<script>
+(function(){
+ const root=document.getElementById('rm-pubs');
+ const form=root.querySelector('form'), f=form.elements;
+ const labels={'article-journal':'Journal article','paper-conference':'Conference paper',book:'Book or edited proceedings',chapter:'Book chapter',thesis:'Thesis',article:'Preprint',report:'Report'};
+ const all=(el,q)=>Array.from(el.querySelectorAll(q));
+ const normal=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const groups=all(root,'section[data-year]'),rows=[],topics=new Set(),types=new Set();
+ for(const group of groups){
+  const year=group.dataset.year;
+  f.year.add(new Option(year,year));
+  for(const el of all(group,'article')){
+   for(const link of all(el,'.rp-actions a')){
+    const href=link.getAttribute('href');
+    if(href.startsWith('https://doi.org/') && /^Part I/.test(link.textContent))link.textContent='DOI · '+link.textContent;
+    if(href.includes('arxiv.org/abs/'))link.textContent='arXiv';
+   }
+   const kind=labels[el.dataset.type]||el.dataset.type||'Other';
+   types.add(kind);
+   el.querySelector('.rp-kind').textContent=kind;
+   const badges=all(el,'.rp-badge');
+   for(const badge of badges){
+    const nomination=/nomin/i.test(badge.textContent),mention=/mention/i.test(badge.textContent);
+    if(nomination||mention)badge.classList.add(nomination?'rp-nom':'rp-mention');
+    badge.textContent=(nomination?'☆ ':mention?'◆ ':'★ ')+badge.textContent;
+   }
+   const buttons=all(el,'.rp-topics button');
+   const tags=buttons.map(b=>b.textContent.trim());
+   tags.forEach(t=>topics.add(t));
+   for(const b of buttons)b.onclick=()=>{
+    f.topic.value=f.topic.value===b.textContent.trim()?'':b.textContent.trim();
+    update();form.scrollIntoView({block:'center'});f.topic.focus({preventScroll:true});
+   };
+   const text=normal([year,kind,el.dataset.doi,...all(el,'.rp-meta,.rp-authors,.rp-venue,h3,.rp-topics button,.rp-actions a').map(n=>n.textContent),...all(el,'.rp-actions a').map(n=>n.getAttribute('href')).filter(h=>h.startsWith('https://doi.org/'))].join(' '));
+   rows.push({el,year,kind,tags,buttons,award:badges.length>0,text});
+  }
+ }
+ for(const t of [...topics].sort())f.topic.add(new Option(t,t));
+ for(const t of [...types].sort())f.kind.add(new Option(t,t));
+ function update(){
+  const terms=normal(f.query.value).split(' ').filter(Boolean),counts=new Map();
+  let count=0;
+  for(const row of rows){
+   const show=(!f.year.value||f.year.value===row.year)&&(!f.kind.value||f.kind.value===row.kind)&&(!f.topic.value||row.tags.includes(f.topic.value))&&(!f.awards.checked||row.award)&&terms.every(t=>row.text.includes(t));
+   row.el.hidden=!show;
+   if(show){
+    count++;counts.set(row.year,(counts.get(row.year)||0)+1);
+    row.buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(row.tags[i]===f.topic.value)));
+   }
+  }
+  for(const g of groups){
+   const n=counts.get(g.dataset.year)||0;g.hidden=n===0;
+   g.querySelector('h2 span').textContent=n+(n===1?' publication':' publications');
+  }
+  root.querySelector('.rp-empty').hidden=count!==0;
+  root.querySelector('.rp-status').textContent=count+' of '+rows.length+' publications';
+ }
+ form.onsubmit=e=>e.preventDefault();
+ form.oninput=update;form.onchange=update;
+ form.onreset=()=>setTimeout(update,0);
+ form.hidden=false;update();
+})();
+</script>
 {{ end }}
