@@ -15,7 +15,7 @@ main:
     url: /#talks
     weight: 50
   - name: Supervision
-    url: /#supervision
+    url: /supervision/
     weight: 60
   - name: Highlights
     url: /#news
