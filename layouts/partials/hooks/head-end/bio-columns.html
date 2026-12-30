@@ -1,0 +1,51 @@
+<style>
+#about .rm-bio-columns {
+  box-sizing:border-box;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(1.5rem,4vw,4rem);width:100%;max-width:72rem;margin:2rem auto 0;
+  grid-column:1/-1;flex:0 0 100%;align-items:start;text-align:left;
+}
+#about .rm-bio-columns > * {
+  min-width:0!important;width:100%!important;max-width:none!important;margin:0!important;
+  padding-inline:0!important;overflow-wrap:anywhere;grid-column:auto!important;
+}
+#about .rm-bio-columns :is(h2,h3,h4,h5,h6){margin-top:0!important;margin-bottom:.8rem}
+#about .rm-bio-columns :is(ul,ol){max-width:none;width:100%}
+#about .rm-bio-columns li+li{margin-top:.5rem}
+#about .rm-bio-columns :is(.course,.institution){line-height:1.4!important}
+@media(max-width:740px){#about .rm-bio-columns{grid-template-columns:1fr;gap:1.4rem;margin-top:1.5rem}}
+</style>
+<script>
+(function(){
+ function arrange(){
+  const root=document.getElementById('about');
+  if(!root || root.querySelector('.rm-bio-columns'))return;
+  const heads=Array.from(root.querySelectorAll('h1,h2,h3,h4,h5,h6,[role="heading"]'));
+  const find=name=>heads.find(h=>h.textContent.trim().toLowerCase()===name);
+  const a=find('interests')||find('research interests'), b=find('education');
+  const portrait=root.querySelector('img.avatar,img[src*="avatar"],#profile img,img');
+  if(!a||!b||!portrait)return;
+  let pair=a.parentElement;
+  while(!pair.contains(b))pair=pair.parentElement;
+  function branch(h){while(h.parentElement!==pair)h=h.parentElement;return h}
+  const left=branch(a),right=branch(b);
+  if(left===a||right===b||left.contains(portrait)||right.contains(portrait))return;
+  let row=pair;
+  while(!row.contains(portrait))row=row.parentElement;
+  const grid=document.createElement('div');
+  grid.className='rm-bio-columns';
+  const width=row.getBoundingClientRect().width;
+  const style=getComputedStyle(row);
+  if(row!==root && row.parentElement.getBoundingClientRect().width<=width+80 &&
+     !getComputedStyle(row.parentElement).display.includes('flex')){
+    row.after(grid);
+  }else{
+    if(style.display.includes('flex') && style.flexDirection.startsWith('row'))row.style.flexWrap='wrap';
+    row.append(grid);
+  }
+  grid.append(left,right);
+  if(pair!==row && !pair.children.length)pair.remove();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrange,{once:true});
+ else arrange();
+})();
+</script>
