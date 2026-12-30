@@ -18,5 +18,5 @@ main:
     url: /supervision/
     weight: 60
   - name: Work with me
-    url: /#work-with-me
+    url: /work-with-me/
     weight: 70

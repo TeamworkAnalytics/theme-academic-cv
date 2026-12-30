@@ -63,9 +63,4 @@ sections:
         [Contact me through Monash University](https://research.monash.edu/en/persons/roberto-martinez-maldonado)
     design:
       columns: '1'
-
-  - block: work-with-me
-    id: work-with-me
-    content:
-      title: Work with me
 ---
