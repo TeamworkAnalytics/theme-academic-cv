@@ -1,0 +1,123 @@
+# Add one entry anywhere in this list. Keep the quotes around dates.
+# Copy this example and remove the leading # and space on each line you use.
+# - date: '2027-04-12'
+#   type: 'Keynote'
+#   title: 'Your talk title'
+#   event: 'Host or conference'
+#   location: 'City, Country'
+#   url: 'https://example.org/'
+#   video: 'https://example.org/recording'
+#   slides: 'https://example.org/slides'
+#
+# Use YYYY-MM if the day is unknown. For a range, use the first day as date
+# and add date_label with the full date range. Location and links are optional.
+# The three latest entries appear on the homepage, including future dates.
+# For dates that tie, put the most recent entry first.
+
+- date: '2026-10'
+  type: 'Keynote'
+  title: 'Can We Design Reciprocal Human-AI Interactions? Reimagining AI through Human-Computer Interaction, Education, and Indigenous Knowledges'
+  event: '11th Mexican International Conference on Human-Computer Interaction'
+  location: 'Ensenada, Mexico'
+
+- date: '2025-11'
+  type: 'Keynote'
+  title: 'Using AI to Optimise Teamwork in Healthcare'
+  event: 'Monash University, Data Science and AI Summit'
+  location: 'Melbourne, Australia'
+
+- date: '2025-11'
+  type: 'Keynote'
+  title: 'Generative AI with Pedagogical Purpose: Interfaces that Teach, not just Respond'
+  event: '32nd International Conference on Systems Engineering (JINIS 2025)'
+  location: 'Arequipa, Peru'
+
+- date: '2024-10'
+  type: 'Keynote'
+  title: 'Reimagining Reflective and Learning Practices in the Age of AI: a Human-centred Perspective'
+  event: 'Conference on Information and Communication Technologies in Ecuador (TICEC 2024)'
+  location: 'Loja, Ecuador'
+
+- date: '2024-01'
+  type: 'Keynote'
+  title: 'Learning Analytics Rebooted: AI with a Human Touch'
+  event: 'AI in Education Summit (Tecnológico de Monterrey)'
+  location: 'Monterrey, Mexico'
+
+- date: '2023-12'
+  type: 'Keynote'
+  title: 'Data Storytelling in Education: the Case of Human-Centred, Multimodal Learning Analytics'
+  event: 'International Congress on Education and technology in Science (CISETC, 2023)'
+  location: 'Zacatecas, Mexico'
+
+- date: '2023-11'
+  type: 'Keynote'
+  title: 'Putting the “I” in AI: Human-Centred Approaches in Education'
+  event: 'Latin American Conference on Human-Computer Interaction (CLIHC, 2023)'
+  location: 'Puebla, Mexico'
+
+- date: '2023-10'
+  type: 'Keynote'
+  title: 'Data Storytelling in Education'
+  event: 'EduVis: Workshop on Visualization Education, Literacy, and Activities (@VIS, 2023)'
+  location: 'Melbourne, Australia'
+
+- date: '2023-09'
+  type: 'International webinar'
+  title: 'Human-centred Learning Analytics: Four Challenges in Realising the Potential'
+  event: 'Learning Letters International Seminar'
+
+- date: '2023-08-10'
+  type: 'Keynote'
+  title: 'Learning analytics focused on human interaction'
+  event: '1st Symposium on Learning Analytics at National University of Mexico (UNAM)'
+  location: 'Online'
+
+- date: '2022-09-08'
+  type: 'International webinar'
+  title: 'Multimodal Data in CSCL'
+  event: 'Asia-Pacific Society of Computers in Education webinar series'
+  location: 'Online'
+
+- date: '2021-12-03'
+  type: 'International webinar'
+  title: 'Making Sense of Collocated Teamwork Activity: The Multimodal Matrix as a Quantitative Ethnography Methodology'
+  event: 'Quantitative Ethnography webinar series'
+  location: 'Online'
+
+- date: '2021-10-21'
+  type: 'Keynote'
+  title: 'Human-Centred Learning Analytics: What can we Learn from HCI and Interaction Design?'
+  event: 'IV Latin American Conference on Learning Analytics (LALA 2021)'
+  location: 'Arequipa, Peru'
+
+- date: '2021-10-04'
+  type: 'International webinar'
+  title: 'Learning Analytics for “end-users”: from Human-centred Design to Data Storytelling'
+  event: 'The Society for Learning Analytics Research Webinars #13'
+  location: 'Online'
+
+- date: '2020-05-08'
+  type: 'Keynote'
+  title: 'Human-centred Design and Learning Analytics: where are we at and where should we go?'
+  event: 'eMadrid event: “Review and challenges in Learning Analytics”'
+  location: 'Madrid, Spain'
+
+- date: '2019-11-16'
+  type: 'Keynote'
+  title: 'Human-centred Learning Analytics: present challenges and future opportunities'
+  event: 'Symposium on Learning Analytics in Practice. Meital, Israeli Inter-University Knowledge Centre'
+  location: 'Online'
+
+- date: '2019-10-01'
+  type: 'Keynote'
+  title: 'Moving from multimodal data to higher-order educational constructs'
+  event: 'EdTech Exchange Meeting: Data-driven educational policies. Center for Research Ceibal Foundation'
+  location: 'Montevideo, Uruguay'
+
+- date: '2019-06-01'
+  type: 'Keynote'
+  title: 'From Oysters to Pearls: Key Strategies for Communicating Learning Analytics Insights'
+  event: 'Fifteenth EATEL Summer School on Technology Enhanced Learning 2019'
+  location: 'Bari, Italy'
+  date_label: '1–8 June 2019'

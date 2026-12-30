@@ -1,0 +1,25 @@
+<style>
+/* Light theme only. Leave photos, logos and the dark theme unchanged. */
+html:not(.dark):not([data-theme="dark"]):not(:has(body.dark,body[data-theme="dark"])) :is(body, .page-body, .page-footer, .page-header, .page-header nav, .home-section, .hbb-section, .blox-container, main, #section-resume-biography-3, #about, #research, #projects, #papers, #talks, #supervision, #work-with-me, #rm-pubs, #phdteam, #tvproject):not(.dark):not([data-theme="dark"]) {background-color:#fff8e6!important}
+html:not(.dark):not([data-theme="dark"]) body:not(.dark):not([data-theme="dark"]) :is(.page-header, .page-body, .page-footer, main) > .bg-white{background-color:#fff8e6!important}
+#talks{scroll-margin-top:6rem}
+.rm-talks{--ink:#382e29;--sub:#66544a;--clay:#974328;--rule:#e6d4bc;--leaf:#e6eedf;--jade:#22594d;max-width:980px;margin:auto;padding:0 clamp(18px,4vw,44px);font:400 16px/1.5 system-ui,sans-serif;text-align:left;color:var(--ink);box-sizing:border-box}
+:is(.dark,[data-theme="dark"]) .rm-talks{--ink:#f6ece1;--sub:#d3c4ba;--clay:#ffb18c;--rule:#55463e;--leaf:#283d34;--jade:#bcdec9}
+.rt-page{padding:clamp(28px,5vw,60px) 0 5rem}
+.rm-talks :is(h1,h2,h3,p){color:inherit;margin:0}
+.rm-talks h1{font:normal clamp(2.2rem,5vw,3.6rem)/1.13 Georgia,serif;letter-spacing:-.035em;margin:.65rem 0}
+.rm-talks .rt-title{text-align:center;font:650 2rem/1.25 system-ui,sans-serif;margin-bottom:.6rem}
+.rm-talks .rt-year{font:normal 2rem Georgia,serif;color:var(--clay);margin:1.65rem 0 0;padding-bottom:.25rem;border-bottom:2px solid var(--clay)}
+.rm-talks article{display:grid;grid-template-columns:11rem 1fr;gap:1.2rem;padding:1.08rem 0}
+.rm-talks article+article{border-top:1px solid var(--rule)}
+.rm-talks h3{font:650 1.12rem/1.38 system-ui,sans-serif;overflow-wrap:anywhere}
+.rm-talks p{color:var(--sub);font-size:.97rem;margin-top:.33rem}
+.rm-talks .rt-intro{font-size:1.04rem}
+.rm-talks .rt-meta{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;color:var(--clay);font-weight:600;font-size:.91rem}
+.rt-meta span{font-size:.77rem;line-height:1.5;background:var(--leaf);color:var(--jade);padding:.12rem .55rem;border-radius:6px}
+.rm-talks .rt-link{display:inline-block;color:var(--clay);font-weight:600;text-underline-offset:4px;text-decoration:underline;margin-right:.7rem}
+.rm-talks article .rt-link{font-size:.88rem;margin-top:.45rem}
+.rm-talks .rt-all{display:block;width:fit-content;margin:.85rem auto 0;text-align:center}
+.rm-talks .rt-link:hover{text-decoration-thickness:2px}
+@media(max-width:680px){.rm-talks article{grid-template-columns:1fr;gap:.52rem}.rm-talks .rt-meta{align-items:center;flex-direction:row;flex-wrap:wrap;gap:.65rem}.rm-talks h3{font-size:1.05rem}}
+</style>

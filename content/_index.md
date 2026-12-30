@@ -38,34 +38,16 @@ sections:
       columns: '1'
 
   # This list updates automatically. No featured papers are required.
-  - block: collection
+  - block: recent-publications
     id: papers
     content:
       title: Recent publications
       count: 5
-      order: desc
-      filters:
-        folders:
-          - publication
-        exclude_featured: false
-    design:
-      view: citation
 
-  - block: markdown
+  - block: recent-talks
     id: talks
     content:
-      title: Selected keynotes
-      text: |-
-        **Can We Design Reciprocal Human-AI Interactions? Reimagining AI through Human-Computer Interaction, Education, and Indigenous Knowledges**  
-        11th Mexican International Conference on Human-Computer Interaction · Ensenada, Mexico · October 2026
-
-        **Using AI to Optimise Teamwork in Healthcare**  
-        Monash University Data Science and AI Summit · Melbourne, Australia · November 2025
-
-        **Generative AI with Pedagogical Purpose: Interfaces that Teach, not just Respond**  
-        32nd International Conference on Systems Engineering (JINIS) · Arequipa, Peru · November 2025
-    design:
-      columns: '1'
+      title: Recent keynotes and international webinars
 
   - block: markdown
     id: supervision
@@ -82,14 +64,8 @@ sections:
     design:
       columns: '1'
 
-  - block: markdown
-    id: news
+  - block: work-with-me
+    id: work-with-me
     content:
-      title: Highlights
-      text: |-
-        **June 2026** · I became Co-Director of the [Centre for Learning Analytics at Monash](https://www.monash.edu/colam), having previously served as Deputy Director.
-
-        **CHI 2026** · Our paper [Novobo](https://doi.org/10.1145/3772318.3791469), on how teachers learn from one another by teaching an AI agent, received a Best Paper Award.
-    design:
-      columns: '1'
+      title: Work with me
 ---

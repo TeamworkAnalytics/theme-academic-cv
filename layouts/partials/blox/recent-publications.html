@@ -1,0 +1,51 @@
+{{ $count := 5 }}
+{{ $title := "Recent publications" }}
+{{ with .wcBlock }}
+  {{ with .content.count }}{{ $count = int . }}{{ end }}
+  {{ with .content.title }}{{ $title = . }}{{ end }}
+{{ end }}
+<style>
+#rm-recent{--ink:#382e29;--sub:#675a51;--clay:#99452d;--deep:#74341f;--paper:#fffdf9;--sand:#f8f3eb;--edge:#dfd3c5;--sage:#405b4b;--leaf:#e9efe6;--rose:#f7e4d9;--gold:#775016;--wheat:#f8edcf;color:var(--ink);max-width:900px;margin:auto;padding:0 1.4rem;font:400 16px/1.55 system-ui,sans-serif;text-align:left}
+.dark #rm-recent,[data-theme="dark"] #rm-recent{--ink:#f5ece0;--sub:#cfc1b4;--clay:#f3aa86;--deep:#ffd3b9;--paper:#282420;--sand:#332c28;--edge:#59493f;--sage:#b5d8bf;--leaf:#293c32;--rose:#4b3026;--gold:#f4cf80;--wheat:#45381f}
+#rm-recent *{box-sizing:border-box}
+#rm-recent :is(h1,h2,h3,p,form,article){margin:0}
+#rm-recent :is(a,button){cursor:pointer;text-decoration:none;transition:background-color .16s,color .16s}
+#rm-recent :focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+#rm-recent .rp-tools,#rm-recent .rp-actions,#rm-recent .rp-meta,#rm-recent .rp-topics{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+#rm-recent article{padding:1.5rem 0 1.6rem;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}
+#rm-recent .rp-meta{color:var(--sub);font-size:.79rem;font-weight:650}
+#rm-recent .rp-badge{display:inline-flex;align-items:center;gap:.38rem;padding:.18rem .62rem;border-radius:6px;color:var(--gold);background:var(--wheat)}
+#rm-recent h3{font:600 clamp(1.18rem,2.5vw,1.4rem)/1.35 system-ui;letter-spacing:-.02em;margin:.45rem 0}
+#rm-recent h3 a{color:var(--ink)}
+#rm-recent h3 a:hover{color:var(--clay);text-decoration:underline;text-underline-offset:4px}
+#rm-recent .rp-authors{font-size:.95rem}
+#rm-recent .rp-venue{color:var(--sub);font-size:.94rem;font-style:italic;margin:.28rem 0 .8rem}
+#rm-recent .rp-actions{margin-top:1rem}
+#rm-recent .rp-actions a{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .72rem;min-height:35px;border-radius:7px;border:1px solid var(--clay);color:var(--clay);font-size:.83rem;font-weight:650}
+#rm-recent .rp-actions a:first-child,#rm-recent .rp-actions a:hover{color:var(--paper);background:var(--clay)}
+#rm-recent .rp-actions a:first-child:hover{background:var(--deep)}
+#rm-recent h2{text-align:center;font-size:2rem;font-weight:650;color:var(--ink)}
+#rm-recent .rp-actions{margin-top:.65rem}
+#rm-recent .rp-all{display:block;text-align:center;margin-top:1.4rem;font-weight:650;color:var(--clay);text-underline-offset:4px}
+#rm-recent .rp-all:hover{text-decoration:underline}
+</style>
+<div id="rm-recent">
+<h2>{{ $title }}</h2>
+{{ $papers := where site.RegularPages "Section" "publication" }}
+{{ range first $count $papers.ByDate.Reverse }}
+{{ $paper := . }}
+<article>
+<div class="rp-meta"><span>{{ .Date.Format "2006" }}</span>
+{{ range .Params.awards }}<span class="rp-badge">{{ . }}</span>{{ end }}</div>
+<h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+<p class="rp-authors">{{ range $i,$a := .Params.authors }}{{ if $i }}, {{ end }}{{ if or (eq $a "admin") (eq $a "Roberto Martinez-Maldonado") }}<strong>Roberto Martinez-Maldonado</strong>{{ else }}{{ $a }}{{ end }}{{ end }}</p>
+<div class="rp-venue">{{ with .Params.publication }}{{ . | markdownify }}{{ end }}</div>
+<div class="rp-actions">
+{{ with .Params.url_pdf }}<a href="{{ . }}">PDF</a>{{ else }}{{ with .Resources.GetMatch "*.pdf" }}<a href="{{ .RelPermalink }}">PDF</a>{{ end }}{{ end }}
+{{ with .Params.doi }}<a href="{{ if hasPrefix . "http" }}{{ . }}{{ else }}https://doi.org/{{ . }}{{ end }}">DOI</a>{{ end }}
+{{ range .Params.links }}{{ if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}{{ end }}
+{{ with .Resources.GetMatch "cite.bib" }}<a href="{{ .RelPermalink }}" download="{{ $paper.Title | urlize }}.bib">BibTeX</a>{{ end }}
+</div></article>
+{{ end }}
+{{ with site.GetPage "/publication" }}<a class="rp-all" href="{{ .RelPermalink }}">See all publications →</a>{{ end }}
+</div>

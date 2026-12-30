@@ -1,0 +1,28 @@
+{{ $home := .home }}
+{{ $list := sort site.Data.talks "date" "desc" }}
+{{ if $home }}{{ $list = first 3 $list }}{{ end }}
+<div class="rm-talks">
+{{ if $home }}
+<h2 class="rt-title">Recent keynotes and international webinars</h2>
+{{ else }}
+<a class="rt-link" href="{{ "/" | relURL }}#talks">← Recent keynotes and international webinars</a>
+<h1>Keynotes and international webinars</h1>
+<p class="rt-intro">This selection includes keynotes and international webinars on AI in education, learning analytics and human–computer interaction. <a class="rt-link" href="{{ "/" | relURL }}#work-with-me">Invite me to speak →</a></p>
+{{ end }}
+{{ $last := "" }}
+{{ range $list }}
+{{ $year := substr .date 0 4 }}
+{{ if and (not $home) (ne $year $last) }}<h2 class="rt-year">{{ $year }}</h2>{{ end }}
+{{ $last = $year }}
+<article>
+<div class="rt-meta"><time datetime="{{ .date }}">{{ if .date_label }}{{ .date_label }}{{ else if eq (len .date) 7 }}{{ dateFormat "January 2006" (printf "%s-01" .date) }}{{ else }}{{ dateFormat "2 January 2006" .date }}{{ end }}</time>
+<span>{{ .type }}</span></div>
+<div><h3>{{ .title }}</h3>
+<p>{{ .event }}{{ with .location }} · {{ . }}{{ end }}</p>
+{{ with .url }}<a class="rt-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">Event ↗</a>{{ end }}
+{{ with .video }}<a class="rt-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">Recording ↗</a>{{ end }}
+{{ with .slides }}<a class="rt-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">Slides ↗</a>{{ end }}</div>
+</article>
+{{ end }}
+{{ if $home }}<a class="rt-link rt-all" href="{{ "talks/" | relURL }}">See all keynotes and international webinars →</a>{{ end }}
+</div>

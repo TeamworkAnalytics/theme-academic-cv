@@ -12,11 +12,11 @@ main:
     url: /publication/
     weight: 40
   - name: Talks
-    url: /#talks
+    url: /talks/
     weight: 50
   - name: Mentoring
     url: /supervision/
     weight: 60
-  - name: Highlights
-    url: /#news
+  - name: Work with me
+    url: /#work-with-me
     weight: 70
