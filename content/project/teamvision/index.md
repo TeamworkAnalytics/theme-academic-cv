@@ -9,9 +9,11 @@ website: https://teamworkanalytics.net/
 logo: logo.png
 # Use the DOI in each publication’s index.md.
 papers:
+- 10.1016/j.ijaied.2026.100011
 - 10.1145/3706598.3713395
 - 10.22318/cscl2025.323151
 - 10.1111/bjet.13476
+- 10.1016/j.ecns.2026.102044
 images:
 - src: debrief.png
   alt: An educator pointing to a communication network on a projected dashboard
