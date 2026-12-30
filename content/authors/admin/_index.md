@@ -32,10 +32,13 @@ profiles:
   url: https://flickr.com/people/okinal/
   label: My photography on Flickr
 interests:
-- Human-centred AI in education
-- Multimodal learning analytics
-- Collaborative learning
-- Data visualisation and storytelling
+- Human-centred AI in Education
+- Multimodal Learning Analytics
+- Human–Computer Interaction
+- Computer-Supported Collaborative Learning
+- Data Visualisation and Data Storytelling
+- More-than-Human-Centred Design
+- Indigenous Perspectives on AI in Education 
 education:
 - area: PhD in Human–Computer Interaction
   institution: University of Sydney
@@ -80,4 +83,4 @@ I’m an Associate Professor of Learning Analytics and AI in Education at Monash
 
 My interest in how people learn together goes back to my PhD at the University of Sydney. Working in a human–computer interaction (HCI) lab, I studied how computer-supported collaborative learning (CSCL) could help students work together face to face.
 
-Today, I design AI-powered learning analytics systems and study how people use them in classrooms and healthcare settings. My work in human-centred (and more-then-human) AI brings together sensing technologies, data visualisation and data storytelling.
+Today, I design AI-powered learning analytics systems and study how people use them in classrooms and healthcare settings. Drawing on human-centred and more-than-human approaches to AI, my research brings together sensing technologies, data visualisation and data storytelling.

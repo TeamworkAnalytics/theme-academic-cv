@@ -5,6 +5,23 @@
 .rm-profile-row :is(ul,ol){max-width:none!important}
 .rm-profile-row li+li{margin-top:.6rem}
 @media(max-width:740px){.rm-profile-row{grid-template-columns:1fr;gap:1.4rem}}
+
+/* Shared typography for Interests and Education */
+.rm-profile-row {
+  --section-heading-size: 1.5rem;
+  --section-body-size: 1.125rem;
+}
+:is(#about,#section-resume-biography-3,.blox-resume-biography-3) .rm-profile-row > div :where(*):not(svg,svg *) {
+  font-family: inherit !important;
+  font-size: var(--section-body-size) !important;
+  line-height: 1.55 !important;
+  font-weight: 400 !important;
+}
+:is(#about,#section-resume-biography-3,.blox-resume-biography-3) .rm-profile-row > div :is(.rm-column-title,.rm-column-title *):not(svg,svg *) {
+  font-size: var(--section-heading-size) !important;
+  font-weight: 650 !important;
+  line-height: 1.25 !important;
+}
 </style>
 <script>
 (function(){
@@ -27,6 +44,7 @@
   }
   const groups=[parts(x),parts(y)];
   if(groups.some(g=>!g.length||g.some(e=>e.querySelector('img[src*="avatar"],#profile'))))return;
+  for(const title of [a,b])title.classList.add('rm-column-title');
   const row=document.createElement('div');
   row.className='rm-profile-row';
   for(const group of groups){
