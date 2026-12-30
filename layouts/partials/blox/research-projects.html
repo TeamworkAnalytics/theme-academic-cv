@@ -2,9 +2,9 @@
 .rm-projects{max-width:900px;margin:auto;padding:0 1.4rem;--clay:#933e27;--line:#ddcfc4;--ink:#392e29;color:var(--ink)}
 .dark .rm-projects,[data-theme="dark"] .rm-projects{--clay:#f3aa86;--line:#59493f;--ink:#f5ece0}
 .rm-projects h2{text-align:center;font-size:2rem;font-weight:650;margin:0 0 1.4rem}
-.rm-projects article{display:flex;gap:18px;align-items:center;padding:22px 0}
+.rm-projects article{display:flex;gap:26px;align-items:center;padding:22px 0}
 .rm-projects article+article{border-top:1px solid var(--line)}
-.rm-projects{--project-logo-width:160px}
+.rm-projects{--project-logo-width:200px}
 .rm-projects .rm-logo{display:block;flex:0 0 var(--project-logo-width);width:var(--project-logo-width);min-width:var(--project-logo-width)}
 .rm-projects article>div{min-width:0;overflow-wrap:anywhere}
 .rm-projects .rm-logo img{display:block;width:100%;height:auto;margin:0;background:white;border-radius:12px}
@@ -13,7 +13,22 @@
 .rm-projects a{color:var(--clay);text-underline-offset:4px}
 .rm-projects a:hover,.rm-projects .rm-links a{text-decoration:underline}
 .rm-projects .rm-links{display:flex;flex-wrap:wrap;gap:6px 20px}
-@media(max-width:580px){.rm-projects article{gap:12px;align-items:flex-start}.rm-projects{--project-logo-width:clamp(80px,24vw,96px)}.rm-projects h3{font-size:1.08rem}}
+
+/* Phones and narrow tablets: place the logo above full-width text. */
+@media (max-width: 720px) {
+  .rm-projects article {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .rm-projects .rm-logo {
+    flex: none;
+    width: min(100%, var(--project-logo-width));
+    min-width: 0;
+  }
+  .rm-projects article > div { width: 100%; }
+  .rm-projects h3 { font-size: 1.18rem; }
+}
 </style>
 <div class="rm-projects">
 <h2>{{ with .wcBlock }}{{ .content.title | default "Current projects" }}{{ else }}Current projects{{ end }}</h2>

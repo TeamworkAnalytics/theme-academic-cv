@@ -1,49 +1,44 @@
 <style>
-#about .rm-bio-columns {
-  box-sizing:border-box;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  gap:clamp(1.5rem,4vw,4rem);width:100%;max-width:72rem;margin:2rem auto 0;
-  grid-column:1/-1;flex:0 0 100%;align-items:start;text-align:left;
-}
-#about .rm-bio-columns > * {
-  min-width:0!important;width:100%!important;max-width:none!important;margin:0!important;
-  padding-inline:0!important;overflow-wrap:anywhere;grid-column:auto!important;
-}
-#about .rm-bio-columns :is(h2,h3,h4,h5,h6){margin-top:0!important;margin-bottom:.8rem}
-#about .rm-bio-columns :is(ul,ol){max-width:none;width:100%}
-#about .rm-bio-columns li+li{margin-top:.5rem}
-#about .rm-bio-columns :is(.course,.institution){line-height:1.4!important}
-@media(max-width:740px){#about .rm-bio-columns{grid-template-columns:1fr;gap:1.4rem;margin-top:1.5rem}}
+.rm-profile-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,5vw,5rem);width:min(100%,68rem)!important;max-width:100%!important;margin:2rem auto 0!important;padding:0 1.5rem;box-sizing:border-box;text-align:left;grid-column:1/-1;flex:0 0 auto;position:relative}
+.rm-profile-row>div>*{width:100%!important;max-width:none!important;margin-inline:0!important;padding-inline:0!important;text-align:left!important}
+.rm-profile-row>div{min-width:0;overflow-wrap:anywhere}
+.rm-profile-row :is(ul,ol){max-width:none!important}
+.rm-profile-row li+li{margin-top:.6rem}
+@media(max-width:740px){.rm-profile-row{grid-template-columns:1fr;gap:1.4rem}}
 </style>
 <script>
 (function(){
  function arrange(){
-  const root=document.getElementById('about');
-  if(!root || root.querySelector('.rm-bio-columns'))return;
-  const heads=Array.from(root.querySelectorAll('h1,h2,h3,h4,h5,h6,[role="heading"]'));
-  const find=name=>heads.find(h=>h.textContent.trim().toLowerCase()===name);
-  const a=find('interests')||find('research interests'), b=find('education');
-  const portrait=root.querySelector('img.avatar,img[src*="avatar"],#profile img,img');
-  if(!a||!b||!portrait)return;
-  let pair=a.parentElement;
-  while(!pair.contains(b))pair=pair.parentElement;
-  function branch(h){while(h.parentElement!==pair)h=h.parentElement;return h}
-  const left=branch(a),right=branch(b);
-  if(left===a||right===b||left.contains(portrait)||right.contains(portrait))return;
-  let row=pair;
-  while(!row.contains(portrait))row=row.parentElement;
-  const grid=document.createElement('div');
-  grid.className='rm-bio-columns';
-  const width=row.getBoundingClientRect().width;
-  const style=getComputedStyle(row);
-  if(row!==root && row.parentElement.getBoundingClientRect().width<=width+80 &&
-     !getComputedStyle(row.parentElement).display.includes('flex')){
-    row.after(grid);
-  }else{
-    if(style.display.includes('flex') && style.flexDirection.startsWith('row'))row.style.flexWrap='wrap';
-    row.append(grid);
+  const root=document.querySelector('#about')||document.querySelector('.blox-resume-biography-3,#section-resume-biography-3');
+  if(!root||document.querySelector('.rm-profile-row'))return;
+  const nodes=Array.from(root.querySelectorAll('*')).reverse();
+  const label=re=>nodes.find(el=>re.test(el.textContent.trim()) && !el.closest('nav,script,style,svg'));
+  const a=label(/^(research\s+)?interests\s*:?$/i),b=label(/^education\s*:?$/i);
+  if(!a||!b)return;
+  let parent=a.parentElement;
+  while(parent&&!parent.contains(b))parent=parent.parentElement;
+  if(!parent)return;
+  function branch(el){while(el.parentElement!==parent)el=el.parentElement;return el}
+  const x=branch(a),y=branch(b);
+  function parts(el){
+   if(el.querySelector('ul,ol,li')||el.textContent.trim().length>32)return [el];
+   const next=el.nextElementSibling;
+   return next&&next.matches('ul,ol,dl')?[el,next]:[];
   }
-  grid.append(left,right);
-  if(pair!==row && !pair.children.length)pair.remove();
+  const groups=[parts(x),parts(y)];
+  if(groups.some(g=>!g.length||g.some(e=>e.querySelector('img[src*="avatar"],#profile'))))return;
+  const row=document.createElement('div');
+  row.className='rm-profile-row';
+  for(const group of groups){
+   const col=document.createElement('div');
+   col.append(...group);row.append(col);
+  }
+  if(parent!==root&&!parent.children.length)parent.remove();
+  const css=getComputedStyle(root);
+  if(css.display.includes('flex')&&css.flexDirection.startsWith('row')){
+   root.style.flexWrap='wrap';row.style.flexBasis='100%';
+  }
+  root.append(row);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrange,{once:true});
  else arrange();
