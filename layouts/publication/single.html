@@ -1,0 +1,63 @@
+{{ define "main" }}
+{{ $paper := . }}
+{{ $bib := .Resources.GetMatch "cite.bib" }}
+<style>
+#rm-pubs{--ink:#382e29;--sub:#675a51;--clay:#99452d;--deep:#74341f;--paper:#fffdf9;--sand:#f8f3eb;--edge:#dfd3c5;--sage:#405b4b;--leaf:#e9efe6;--rose:#f7e4d9;--gold:#775016;--wheat:#f8edcf;color:var(--ink);max-width:1080px;margin:auto;padding:clamp(28px,5vw,72px) clamp(16px,4vw,48px) 6rem;font:400 16px/1.55 system-ui,sans-serif;text-align:left}
+.dark #rm-pubs,[data-theme="dark"] #rm-pubs{--ink:#f5ece0;--sub:#cfc1b4;--clay:#f3aa86;--deep:#ffd3b9;--paper:#282420;--sand:#332c28;--edge:#59493f;--sage:#b5d8bf;--leaf:#293c32;--rose:#4b3026;--gold:#f4cf80;--wheat:#45381f}
+#rm-pubs *{box-sizing:border-box}
+#rm-pubs :is(h1,h2,h3,p,form,article){margin:0}
+#rm-pubs :is(a,button){cursor:pointer;text-decoration:none;transition:background-color .16s,color .16s}
+#rm-pubs :focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+#rm-pubs .rp-kicker{font-size:.76rem;letter-spacing:.15em;color:var(--clay);font-weight:700;text-transform:uppercase}
+#rm-pubs .rp-tools,#rm-pubs .rp-actions,#rm-pubs .rp-meta,#rm-pubs .rp-topics{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+#rm-pubs article{padding:1.5rem 0 1.6rem;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}
+#rm-pubs .rp-meta{color:var(--sub);font-size:.79rem;font-weight:650}
+#rm-pubs .rp-badge{display:inline-flex;align-items:center;gap:.38rem;padding:.18rem .62rem;border-radius:6px;color:var(--gold);background:var(--wheat)}
+#rm-pubs .rp-authors{font-size:.95rem}
+#rm-pubs .rp-venue{color:var(--sub);font-size:.94rem;font-style:italic;margin:.28rem 0 .8rem}
+#rm-pubs .rp-topics{gap:.3rem .45rem}
+#rm-pubs .rp-topics span{font:500 .78rem system-ui;background:var(--leaf);color:var(--sage);border-radius:5px;padding:.32rem .54rem;text-align:left}
+#rm-pubs .rp-actions{margin-top:1rem}
+#rm-pubs .rp-actions a{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .72rem;min-height:35px;border-radius:7px;border:1px solid var(--clay);color:var(--clay);font-size:.83rem;font-weight:650}
+#rm-pubs .rp-actions a:first-child,#rm-pubs .rp-actions a:hover{color:var(--paper);background:var(--clay)}
+#rm-pubs .rp-actions a:first-child:hover{background:var(--deep)}
+#rm-pubs{max-width:960px}
+#rm-pubs h1{font:normal clamp(1.8rem,4vw,2.85rem)/1.17 Georgia,serif;letter-spacing:-.025em;color:var(--ink);margin:.65rem 0 1rem}
+#rm-pubs .rp-actions{align-items:flex-start}
+#rm-pubs .rp-actions summary{display:inline-flex;align-items:center;cursor:pointer;list-style:none;padding:.35rem .72rem;min-height:35px;border-radius:7px;border:1px solid var(--clay);color:var(--clay);font-size:.83rem;font-weight:650}
+#rm-pubs summary::-webkit-details-marker{display:none}
+#rm-pubs .rp-actions summary:hover,#rm-pubs details[open] summary{background:var(--clay);color:var(--paper)}
+#rm-pubs details[open]{flex-basis:100%;min-width:0}
+#rm-pubs pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sand);color:var(--ink);padding:1rem;border-radius:8px;font-size:.9rem}
+#rm-pubs .rp-body{margin-top:1.6rem}
+#rm-pubs .rp-body p{margin:.8rem 0}
+#rm-pubs .rp-body a,#rm-pubs .rp-kicker:hover{color:var(--clay);text-decoration:underline;text-underline-offset:3px}
+#rm-pubs .rp-body h2{font:normal 1.65rem Georgia,serif;margin:1rem 0 .5rem}
+#rm-pubs .rp-body img{max-width:100%;height:auto}
+</style>
+<div id="rm-pubs">
+{{ with site.GetPage "/publication" }}<a class="rp-kicker" href="{{ .RelPermalink }}">← All publications</a>{{ end }}
+<article>
+<div class="rp-meta"><span>{{ .Date.Format "2006" }}</span>
+{{ range .Params.awards }}<span class="rp-badge">{{ . }}</span>{{ end }}
+{{ if .Params.featured }}<span>Featured</span>{{ end }}</div>
+<h1>{{ .Title }}</h1>
+<p class="rp-authors">{{ range $i, $a := .Params.authors }}{{ if $i }}, {{ end }}{{ if or (eq $a "admin") (eq $a "Roberto Martinez-Maldonado") }}<strong>Roberto Martinez-Maldonado</strong>{{ else }}{{ $a }}{{ end }}{{ end }}</p>
+{{ with .Params.publication }}<div class="rp-venue">{{ . | markdownify }}</div>{{ end }}
+{{ with .Params.tags }}<div class="rp-topics">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
+<div class="rp-actions">
+{{ with .Params.url_pdf }}<a href="{{ . }}">PDF</a>{{ else }}{{ with .Resources.GetMatch "*.pdf" }}<a href="{{ .RelPermalink }}">PDF</a>{{ end }}{{ end }}
+{{ with .Params.doi }}<a href="{{ if hasPrefix . "http" }}{{ . }}{{ else }}https://doi.org/{{ . }}{{ end }}">DOI</a>{{ end }}
+{{ range .Params.links }}{{ if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}{{ end }}
+{{ with .Resources.GetMatch "cite.bib" }}<a href="{{ .RelPermalink }}" download="{{ $paper.Title | urlize }}.bib">BibTeX</a>{{ end }}
+{{ with $bib }}
+<details><summary>Cite</summary><pre>{{ printf "%s" .Content }}</pre></details>
+{{ end }}
+</div>
+<div class="rp-body">
+{{ with .Params.abstract }}<h2>Abstract</h2><p>{{ . | markdownify }}</p>{{ end }}
+{{ if .Content }}{{ replace .Content "Acceptance rate reported in the CV:" "Acceptance rate:" | safeHTML }}{{ else if not .Params.abstract }}{{ with .Params.summary }}<p>{{ . | markdownify }}</p>{{ end }}{{ end }}
+</div>
+</article>
+</div>
+{{ end }}
