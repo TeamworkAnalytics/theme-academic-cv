@@ -1,0 +1,61 @@
+{{/* Reuse the existing bird favicon. The inline Eagle covers sites without media/icon.png. */}}
+<style>
+a.rm-full-name {
+  display:inline-flex; align-items:center; min-width:0; flex-shrink:1;
+  max-width:100%; white-space:normal; overflow:visible; text-overflow:clip;
+  font-size:clamp(1rem, 2vw, 1.25rem); line-height:1.2;
+}
+a.rm-full-name .rm-name-text {min-width:0;white-space:normal;overflow-wrap:anywhere}
+a.rm-full-name .rm-nav-bird {display:block;width:clamp(30px,3vw,38px);height:auto;flex:none;margin:0 9px 0 0}
+a.rm-full-name .rm-nav-bird[hidden] {display:none!important}
+</style>
+<template id="rm-bird-template">
+{{ with resources.Get "media/icon.png" }}
+<img class="rm-nav-bird" src="{{ .RelPermalink }}" width="38" height="38" alt="" hidden>
+{{ else }}
+<img class="rm-nav-bird" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMSIgZmlsbD0iIzE5NEM0NSIvPjxwYXRoIGZpbGw9IiNGRkYwRDIiIGQ9Ik0xNCA4MFEyMiA2OCAyMiA0OFEyMSAyMiA0OCAxOVE2NCAxNyA3NyAzMEw2MCAzMkw3OCAzNlE5MyA0MCA4OCA2MlE4MyA1MSA3MiA1M0w1OSA1Nkw3NiA1OFE1OCA2NiA2MSA4NEw0NiA3MkwzOSA4M0wzNCA3MloiLz48cGF0aCBmaWxsPSIjMTk0QzQ1IiBkPSJNMzQgMzJMNjggNDBMNTkgNDlRNDcgNTMgNDIgNDFaIi8+PGNpcmNsZSBjeD0iNTMiIGN5PSI0MSIgcj0iMy42IiBmaWxsPSIjRjVCNDUxIi8+PHBhdGggZmlsbD0iI0Y1QjQ1MSIgZD0iTTcyIDM2UTk0IDM4IDg4IDYzUTgyIDUwIDY0IDU1WiIvPjwvc3ZnPg==" width="38" height="38" alt="" hidden>
+{{ end }}
+</template>
+<script>
+(function () {
+  function start() {
+    const tmpl = document.getElementById('rm-bird-template');
+    const brand = Array.from(document.querySelectorAll('header a, nav a, a.navbar-brand'))
+      .find(a => a.textContent.trim().replace(/\s+/g,' ') === 'Roberto Martinez-Maldonado');
+    if (!brand || !tmpl || brand.querySelector('img')) return;
+    const bird = tmpl.content.querySelector('img').cloneNode();
+    const label = document.createElement('span');
+    label.className = 'rm-name-text';
+    while (brand.firstChild) label.appendChild(brand.firstChild);
+    brand.append(bird,label);
+    brand.classList.add('rm-full-name');
+    const row = brand.closest('nav, .navbar') || brand.parentElement;
+    function fit() {
+      bird.hidden = true;
+      if (!brand.offsetWidth || !bird.naturalWidth) return;
+      const height = row.offsetHeight;
+      const top = brand.getBoundingClientRect().top;
+      bird.hidden = false;
+      const bounds = brand.getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(label);
+      const wraps = range.getBoundingClientRect().height > parseFloat(getComputedStyle(label).lineHeight) * 1.3;
+      const crowded = Array.from(row.querySelectorAll('a, button, label')).some(el => {
+        if (el === brand || el.contains(brand) || !el.offsetWidth) return false;
+        const r = el.getBoundingClientRect();
+        return r.left < bounds.right && r.right > bounds.left && r.top < bounds.bottom && r.bottom > bounds.top;
+      });
+      bird.hidden = wraps || crowded || bounds.right > window.innerWidth ||
+        row.scrollWidth > row.clientWidth + 1 || brand.scrollWidth > brand.clientWidth + 1 ||
+        row.offsetHeight > height + bird.offsetHeight / 2 || bounds.top > top + 16;
+    }
+    bird.addEventListener('load',fit);
+    window.addEventListener('resize',fit);
+    window.addEventListener('pageshow',fit);
+    if (document.fonts) document.fonts.ready.then(fit);
+    fit();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start);
+  else start();
+})();
+</script>

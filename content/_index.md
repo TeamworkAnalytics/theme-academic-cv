@@ -42,7 +42,6 @@ sections:
     id: papers
     content:
       title: Recent publications
-      text: '[Browse all publications](/publication/)'
       count: 5
       order: desc
       filters:
@@ -71,9 +70,9 @@ sections:
   - block: markdown
     id: supervision
     content:
-      title: Doctoral supervision
+      title: Doctoral mentoring
       text: |-
-        I supervise doctoral research in multimodal learning analytics, human-centred design and data storytelling. I’m particularly interested in how people learn together in classrooms and professional settings.
+        I mentor PhD students working on multimodal learning analytics, human-centred design and data storytelling. I’m particularly interested in how people learn together in classrooms and professional settings.
 
         [**Meet my current PhD students**](/supervision/#current) · [PhD graduates](/supervision/#graduates)
 

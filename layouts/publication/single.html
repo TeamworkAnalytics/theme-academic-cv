@@ -1,6 +1,5 @@
 {{ define "main" }}
 {{ $paper := . }}
-{{ $bib := .Resources.GetMatch "cite.bib" }}
 <style>
 #rm-pubs{--ink:#382e29;--sub:#675a51;--clay:#99452d;--deep:#74341f;--paper:#fffdf9;--sand:#f8f3eb;--edge:#dfd3c5;--sage:#405b4b;--leaf:#e9efe6;--rose:#f7e4d9;--gold:#775016;--wheat:#f8edcf;color:var(--ink);max-width:1080px;margin:auto;padding:clamp(28px,5vw,72px) clamp(16px,4vw,48px) 6rem;font:400 16px/1.55 system-ui,sans-serif;text-align:left}
 .dark #rm-pubs,[data-theme="dark"] #rm-pubs{--ink:#f5ece0;--sub:#cfc1b4;--clay:#f3aa86;--deep:#ffd3b9;--paper:#282420;--sand:#332c28;--edge:#59493f;--sage:#b5d8bf;--leaf:#293c32;--rose:#4b3026;--gold:#f4cf80;--wheat:#45381f}
@@ -24,10 +23,6 @@
 #rm-pubs{max-width:960px}
 #rm-pubs h1{font:normal clamp(1.8rem,4vw,2.85rem)/1.17 Georgia,serif;letter-spacing:-.025em;color:var(--ink);margin:.65rem 0 1rem}
 #rm-pubs .rp-actions{align-items:flex-start}
-#rm-pubs .rp-actions summary{display:inline-flex;align-items:center;cursor:pointer;list-style:none;padding:.35rem .72rem;min-height:35px;border-radius:7px;border:1px solid var(--clay);color:var(--clay);font-size:.83rem;font-weight:650}
-#rm-pubs summary::-webkit-details-marker{display:none}
-#rm-pubs .rp-actions summary:hover,#rm-pubs details[open] summary{background:var(--clay);color:var(--paper)}
-#rm-pubs details[open]{flex-basis:100%;min-width:0}
 #rm-pubs pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sand);color:var(--ink);padding:1rem;border-radius:8px;font-size:.9rem}
 #rm-pubs .rp-body{margin-top:1.6rem}
 #rm-pubs .rp-body p{margin:.8rem 0}
@@ -50,9 +45,6 @@
 {{ with .Params.doi }}<a href="{{ if hasPrefix . "http" }}{{ . }}{{ else }}https://doi.org/{{ . }}{{ end }}">DOI</a>{{ end }}
 {{ range .Params.links }}{{ if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}{{ end }}
 {{ with .Resources.GetMatch "cite.bib" }}<a href="{{ .RelPermalink }}" download="{{ $paper.Title | urlize }}.bib">BibTeX</a>{{ end }}
-{{ with $bib }}
-<details><summary>Cite</summary><pre>{{ printf "%s" .Content }}</pre></details>
-{{ end }}
 </div>
 <div class="rp-body">
 {{ with .Params.abstract }}<h2>Abstract</h2><p>{{ . | markdownify }}</p>{{ end }}
