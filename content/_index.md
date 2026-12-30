@@ -34,6 +34,12 @@ sections:
     content:
       title: Current projects
       text: |-
+        [![TeamVision logo](/teamvision/logo.png)](/project/teamvision/)
+
+        **[TeamVision: AI-powered analytics for healthcare simulation](/project/teamvision/)**  
+        After a simulated emergency, how can a team tell whether a call for help was heard? TeamVision turns speech and movement into visual summaries that students and educators can explore together during a debrief.  
+        [Explore TeamVision →](/project/teamvision/) · [Project website](https://teamworkanalytics.net/)
+
         **Helping students use feedback**  
         How can AI help learners interpret feedback and decide what to do next? This project brings together Monash and Deakin universities to investigate how feedback analytics can support those decisions.  
         *Australian Research Council · Discovery Project DP260100263 · 2026–2028*
