@@ -11,7 +11,7 @@ publishDate: '2026-12-28T00:00:00Z'
 publication_types:
 - paper-conference
 publication: In Australian Conference on Human-Computer Interaction, Late-Breaking Work, OzCHI 2026. (pp. 943–950)
-doi: ''
+doi: 10.1145/3847401.3857167
 featured: false
 tags:
 - AI in education
