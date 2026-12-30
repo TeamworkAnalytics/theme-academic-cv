@@ -1,24 +1,27 @@
 ---
 title: "TeamVision: AI-powered analytics to support healthcare simulation debriefing"
 layout: research
-summary: How teams use speech and movement data to reflect on healthcare simulations.
+homepage_title: "TeamVision: AI-powered analytics for healthcare simulation"
+summary: "After a simulated emergency, how can a team tell whether a call for help was heard? TeamVision turns speech and movement into visual summaries that students and educators can explore together during a debrief."
+weight: 10
+show_on_homepage: true
 website: https://teamworkanalytics.net/
-logo: /teamvision/logo.png
+logo: logo.png
 # Use the DOI in each publication’s index.md.
 papers:
 - 10.1145/3706598.3713395
 - 10.22318/cscl2025.323151
 - 10.1111/bjet.13476
 images:
-- src: /teamvision/debrief.png
+- src: debrief.png
   alt: An educator pointing to a communication network on a projected dashboard
   caption: During a debrief, an educator can ask the team to explain a pattern in the data.
-- src: /teamvision/tablet.png
+- src: tablet.png
   alt: TeamVision tablet dashboard with a timeline, communication network, communication behaviours and ward map.
   caption: On the tablet, an educator can select a moment on the timeline and choose which views to share with the team.
-funding: TeamVision was funded by the Australian Research Council through the Discovery Project *Human-centred Teamwork Analytics* (DP210100060).
+funding: TeamVision is funded by the Australian Research Council through the Discovery Project *Human-centred Teamwork Analytics* (DP210100060).
 panorama:
-  src: /teamvision/ward.webp
+  src: ward.webp
   alt: Two groups in a simulated ward. One assigns and accepts a task while the other discusses a patient’s oxygen level.
   caption: Two conversations unfold at once. How does information travel between beds?
 ---
