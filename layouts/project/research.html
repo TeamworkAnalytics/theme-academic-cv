@@ -19,6 +19,9 @@
 #tvproject .funding{border-left:4px solid var(--clay);padding:4px 16px;margin:18px 0;font-size:16px}
 #tvproject .wide img{aspect-ratio:auto;height:auto;display:block;margin-bottom:7px}
 #tvproject figure a{display:block}
+#tvproject > figure:not(.wide) img,#tvproject .pics figure:only-child img,#tvproject > p img{display:block;aspect-ratio:auto;height:auto;width:100%;margin:0}
+#tvproject .pics:has(> figure:only-child){margin-top:12px}
+#tvproject figure:only-child figcaption{margin-top:7px}
 #tvproject figure a:hover{outline:2px solid var(--clay);outline-offset:2px}
 @media(max-width:600px){#tvproject .mast h1{font-size:21px}}
 </style>
