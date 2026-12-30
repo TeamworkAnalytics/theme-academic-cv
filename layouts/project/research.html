@@ -6,7 +6,7 @@
 #tvproject a:hover{text-decoration-thickness:2px}
 #tvproject .mast{display:flex;align-items:center;gap:5%;background:var(--bg);padding:4%;border-radius:18px;margin:18px 0}
 #tvproject img{max-width:100%;height:auto;border-radius:10px}
-#tvproject .mast img{width:21%;background:white}
+#tvproject .mast img{width:104px;flex:0 0 104px;background:white}
 #tvproject h1,#tvproject h2{font:normal clamp(26px,4vw,36px)/1.15 Georgia,serif;margin:30px 0 10px;color:inherit}
 #tvproject h1{font-size:clamp(24px,3.5vw,38px);margin:0 0 6px}
 #tvproject p{margin:12px 0}
@@ -20,19 +20,20 @@
 #tvproject .wide img{aspect-ratio:auto;height:auto;display:block;margin-bottom:7px}
 #tvproject figure a{display:block}
 #tvproject figure a:hover{outline:2px solid var(--clay);outline-offset:2px}
-@media(max-width:600px){#tvproject .mast{display:block}#tvproject .mast img{width:85px}}
+@media(max-width:600px){#tvproject .mast{gap:12px}#tvproject .mast img{width:64px;flex-basis:64px}#tvproject .mast h1{font-size:21px}}
 </style>
 <div id="tvproject">
 <a href="/#projects">← Research projects</a>
-<div class="mast"><img src="{{ .Params.logo }}" alt="{{ .Title }} logo"><div><h1>{{ .Title }}</h1><a href="{{ .Params.website }}">Project website ↗</a></div></div>
+{{ $project := . }}
+<div class="mast">{{ with .Params.logo }}<img src="{{ partial "research-image.html" (dict "page" $project "src" .) }}" alt="">{{ end }}<div><h1>{{ .Title }}</h1>{{ with .Params.website }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Project website ↗</a>{{ end }}</div></div>
 {{ with .Params.funding }}<p class="funding">{{ . | markdownify }}</p>{{ end }}
-{{ with .Params.panorama }}<figure class="wide"><a href="{{ .src }}"><img src="{{ .src }}" alt="{{ .alt }}"></a><figcaption>{{ .caption }}</figcaption></figure>{{ end }}
+{{ with .Params.panorama }}<figure class="wide"><a href="{{ partial "research-image.html" (dict "page" $project "src" .src) }}"><img src="{{ partial "research-image.html" (dict "page" $project "src" .src) }}" alt="{{ .alt }}"></a><figcaption>{{ .caption }}</figcaption></figure>{{ end }}
 {{ .Content }}
-<div class="pics">
-{{ range .Params.images }}
-<figure><a href="{{ .src }}"><img src="{{ .src }}" alt="{{ .alt }}"></a><figcaption>{{ .caption }}</figcaption></figure>
+{{ with .Params.images }}<div class="pics">
+{{ range . }}
+<figure><a href="{{ partial "research-image.html" (dict "page" $project "src" .src) }}"><img src="{{ partial "research-image.html" (dict "page" $project "src" .src) }}" alt="{{ .alt }}"></a><figcaption>{{ .caption }}</figcaption></figure>
 {{ end }}
-</div>
+</div>{{ end }}
 {{ with .Params.papers }}
 <h2>Selected publications</h2>
 {{ $papers := where site.RegularPages "Section" "publication" }}

@@ -1,0 +1,6 @@
+{{- $path := .src -}}
+{{- with .page.Resources.GetMatch $path -}}
+  {{- .RelPermalink -}}
+{{- else -}}
+  {{- $path | relURL -}}
+{{- end -}}
