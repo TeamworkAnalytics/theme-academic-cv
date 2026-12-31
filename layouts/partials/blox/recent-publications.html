@@ -30,22 +30,22 @@
 #rm-recent .rp-all:hover{text-decoration:underline}
 </style>
 <div id="rm-recent">
-<h2>{{ $title }}</h2>
-{{ $papers := where site.RegularPages "Section" "publication" }}
+<h2>{{ if eq site.Language.Lang "es" }}Publicaciones recientes{{ else }}{{ $title }}{{ end }}</h2>
+{{ $papers := where (index site.Sites 0).RegularPages "Section" "publication" }}
 {{ range first $count $papers.ByDate.Reverse }}
 {{ $paper := . }}
 <article>
 <div class="rp-meta"><span>{{ .Date.Format "2006" }}</span>
-{{ range .Params.awards }}<span class="rp-badge">{{ . }}</span>{{ end }}</div>
-<h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+{{ range .Params.awards }}<span class="rp-badge">{{ if eq site.Language.Lang "es" }}{{ index site.Data.interfaz . | default . }}{{ else }}{{ . }}{{ end }}</span>{{ end }}</div>
+<h3><a href="{{ .RelPermalink }}{{ if eq site.Language.Lang "es" }}?lang=es{{ end }}">{{ .Title }}</a></h3>
 <p class="rp-authors">{{ range $i,$a := .Params.authors }}{{ if $i }}, {{ end }}{{ if or (eq $a "admin") (eq $a "Roberto Martinez-Maldonado") }}<strong>Roberto Martinez-Maldonado</strong>{{ else }}{{ $a }}{{ end }}{{ end }}</p>
 <div class="rp-venue">{{ with .Params.publication }}{{ . | markdownify }}{{ end }}</div>
 <div class="rp-actions">
 {{ with .Params.url_pdf }}<a href="{{ . }}">PDF</a>{{ else }}{{ with .Resources.GetMatch "*.pdf" }}<a href="{{ .RelPermalink }}">PDF</a>{{ end }}{{ end }}
 {{ with .Params.doi }}<a href="{{ if hasPrefix . "http" }}{{ . }}{{ else }}https://doi.org/{{ . }}{{ end }}">DOI</a>{{ end }}
-{{ range .Params.links }}{{ if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}{{ end }}
+{{ range .Params.links }}{{ if .url }}<a href="{{ .url }}">{{ if eq site.Language.Lang "es" }}{{ index site.Data.interfaz .name | default .name }}{{ else }}{{ .name }}{{ end }}</a>{{ end }}{{ end }}
 {{ with .Resources.GetMatch "cite.bib" }}<a href="{{ .RelPermalink }}" download="{{ $paper.Title | urlize }}.bib">BibTeX</a>{{ end }}
 </div></article>
 {{ end }}
-{{ with site.GetPage "/publication" }}<a class="rp-all" href="{{ .RelPermalink }}">See all publications →</a>{{ end }}
+{{ with site.GetPage "/publication" }}<a class="rp-all" href="{{ .RelPermalink }}">{{ if eq site.Language.Lang "es" }}Ver todas las publicaciones{{ else }}See all publications{{ end }} →</a>{{ end }}
 </div>

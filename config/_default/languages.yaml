@@ -1,22 +1,40 @@
-# Languages
-#   Create a section for each of your site's languages.
-#   Documentation: https://docs.hugoblox.com/reference/language/
-
-# Default language
 en:
   languageCode: en-us
-  # Uncomment for multi-lingual sites, and move English content into `en` sub-folder.
-  #contentDir: content/en
-
-# Uncomment the lines below to configure your website in a second language.
-#zh:
-#  languageCode: zh-Hans
-#  contentDir: content/zh
-#  title: Chinese website title...
-#  params:
-#    description: Site description in Chinese...
-#  menu:
-#    main:
-#      - name: 传
-#        url: '#about'
-#        weight: 1
+  languageName: English
+  weight: 1
+es:
+  languageCode: es-MX
+  languageName: Español
+  weight: 2
+  menus:
+    main:
+    - name: Sobre mí
+      url: /es/#about
+      weight: 10
+    - name: Investigación
+      url: /es/#research
+      weight: 20
+    - name: Proyectos
+      url: /es/#projects
+      weight: 30
+    - name: Publicaciones
+      url: /es/publication/
+      weight: 40
+    - name: Conferencias
+      url: /es/talks/
+      weight: 50
+    - name: Mentoría
+      url: /es/supervision/
+      weight: 60
+    - name: Colabora conmigo
+      url: /es/work-with-me/
+      weight: 70
+  params:
+    marketing:
+      seo:
+        description: Inteligencia artificial centrada en las personas, analítica multimodal
+          del aprendizaje y aprendizaje colaborativo en la Universidad de Monash.
+    footer:
+      copyright:
+        notice: © {year} Roberto Martinez-Maldonado. Esta obra se distribuye bajo
+          la licencia {license}.

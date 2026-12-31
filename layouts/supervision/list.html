@@ -28,8 +28,8 @@
 #phdteam article p:last-child a:hover{text-decoration:underline}
 </style>
 <div id="phdteam">
-<div class="intro"><strong>Research supervision</strong>
-<h1>PhD students and graduates</h1>
+<div class="intro"><strong>{{ if eq site.Language.Lang "es" }}Mentoría doctoral{{ else }}Research supervision{{ end }}</strong>
+<h1>{{ if eq site.Language.Lang "es" }}Estudiantes y egresados de doctorado{{ else }}PhD students and graduates{{ end }}</h1>
 
 </div>
 
@@ -37,15 +37,15 @@
 {{ $current := sort (where $all "year" 0) "name" "asc" }}
 {{ $past := sort (where $all "year" "gt" 0) "year" "desc" }}
 {{ range $i, $group := slice $current $past }}
-{{ if eq $i 0 }}<h2 id="current">Current PhD students · {{ len $group }}</h2>
-{{ else }}<h2 id="graduates">PhD graduates · {{ len $group }}</h2>{{ end }}
+{{ if eq $i 0 }}<h2 id="current">{{ if eq site.Language.Lang "es" }}Estudiantes de doctorado{{ else }}Current PhD students{{ end }} · {{ len $group }}</h2>
+{{ else }}<h2 id="graduates">{{ if eq site.Language.Lang "es" }}Egresados de doctorado{{ else }}PhD graduates{{ end }} · {{ len $group }}</h2>{{ end }}
 <section>
 {{ range $group }}
 <article>
-<h3>{{ if .year }}<small>{{ .year }}</small> {{ end }}{{ if .url }}<a title="{{ .link_label | default "Profile" }} ↗" href="{{ .url }}">{{ .name }} ↗</a>{{ else }}{{ .name }}{{ end }}</h3>
-{{ with .topic }}<p class="topic">{{ . }}</p>{{ end }}
+<h3>{{ if .year }}<small>{{ .year }}</small> {{ end }}{{ if .url }}<a title="{{ if eq site.Language.Lang "es" }}Perfil{{ else }}{{ .link_label | default "Profile" }}{{ end }} ↗" href="{{ .url }}">{{ .name }} ↗</a>{{ else }}{{ .name }}{{ end }}</h3>
+{{ $topic := .topic }}{{ if eq site.Language.Lang "es" }}{{ $topic = .topic_es | default (index site.Data.temas .name) | default .topic }}{{ end }}{{ with $topic }}<p class="topic">{{ . }}</p>{{ end }}
 <p>{{ .university }}</p>
-<p><b>{{ .role }}</b>{{ with .supervisors }} with {{ range $j, $person := . }}{{ if $j }}, {{ end }}{{ if $person.url }}<a href="{{ $person.url }}">{{ $person.name }}</a>{{ else }}{{ $person.name }}{{ end }}{{ end }}{{ end }}</p>
+<p><b>{{ if eq site.Language.Lang "es" }}{{ if eq .role "Main supervisor" }}Director de tesis{{ else if eq .role "Co-supervisor" }}Codirector de tesis{{ else }}{{ .role }}{{ end }}{{ else }}{{ .role }}{{ end }}</b>{{ with .supervisors }} {{ if eq site.Language.Lang "es" }}junto con{{ else }}with{{ end }} {{ range $j, $person := . }}{{ if $j }}, {{ end }}{{ if $person.url }}<a href="{{ $person.url }}">{{ $person.name }}</a>{{ else }}{{ $person.name }}{{ end }}{{ end }}{{ end }}</p>
 </article>
 {{ end }}
 </section>

@@ -30,7 +30,7 @@
   if(!root||document.querySelector('.rm-profile-row'))return;
   const nodes=Array.from(root.querySelectorAll('*')).reverse();
   const label=re=>nodes.find(el=>re.test(el.textContent.trim()) && !el.closest('nav,script,style,svg'));
-  const a=label(/^(research\s+)?interests\s*:?$/i),b=label(/^education\s*:?$/i);
+  const a=label(/^(?:(?:research\s+)?interests|intereses(?: de investigación)?)\s*:?$/i),b=label(/^(?:education|educación|formación(?: académica)?)\s*:?$/i);
   if(!a||!b)return;
   let parent=a.parentElement;
   while(parent&&!parent.contains(b))parent=parent.parentElement;

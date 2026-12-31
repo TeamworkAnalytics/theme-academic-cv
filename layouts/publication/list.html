@@ -1,5 +1,6 @@
 {{ define "main" }}
-{{ $years := .RegularPagesRecursive.GroupByDate "2006" "desc" }}
+{{ $section := (index site.Sites 0).GetPage "/publication" }}
+{{ $years := $section.RegularPagesRecursive.GroupByDate "2006" "desc" }}
 <style>
 #rm-pubs{--ink:#382e29;--sub:#675a51;--clay:#99452d;--deep:#74341f;--paper:#fffdf9;--sand:#f8f3eb;--edge:#dfd3c5;--sage:#405b4b;--leaf:#e9efe6;--rose:#f7e4d9;--gold:#775016;--wheat:#f8edcf;color:var(--ink);max-width:1080px;margin:auto;padding:clamp(28px,5vw,72px) clamp(16px,4vw,48px) 6rem;font:400 16px/1.55 system-ui,sans-serif;text-align:left}
 .dark #rm-pubs,[data-theme="dark"] #rm-pubs{--ink:#f5ece0;--sub:#cfc1b4;--clay:#f3aa86;--deep:#ffd3b9;--paper:#282420;--sand:#332c28;--edge:#59493f;--sage:#b5d8bf;--leaf:#293c32;--rose:#4b3026;--gold:#f4cf80;--wheat:#45381f}
@@ -47,20 +48,20 @@
 #rm-pubs .rp-empty{background:var(--sand);padding:2rem;border-radius:10px}
 @media(max-width:720px){#rm-pubs .rp-grid{grid-template-columns:1fr;gap:.6rem}#rm-pubs form{padding:.85rem}#rm-pubs .rp-actions a{min-height:40px}#rm-pubs .rp-kicker{font-size:.68rem}}
 </style>
-<div id="rm-pubs">
+<div id="rm-pubs" data-lang="{{ site.Language.Lang }}">
 <div class="rp-kicker">Roberto Martinez-Maldonado</div>
-<h1>Publications</h1>
+<h1>{{ if eq site.Language.Lang "es" }}Publicaciones{{ else }}Publications{{ end }}</h1>
 <form hidden>
-<label>Search publications<input type="search" name="query" placeholder="Title, author, venue, keyword or DOI" autocomplete="off"></label>
+<label>{{ if eq site.Language.Lang "es" }}Buscar publicaciones{{ else }}Search publications{{ end }}<input type="search" name="query" placeholder="{{ if eq site.Language.Lang "es" }}Título, autor, revista, palabra clave o DOI{{ else }}Title, author, venue, keyword or DOI{{ end }}" autocomplete="off"></label>
 <div class="rp-grid">
-<label>Year<select name="year"><option value="">All years</option></select></label>
-<label>Research topic<select name="topic"><option value="">All topics</option></select></label>
-<label>Publication type<select name="kind"><option value="">All types</option></select></label>
+<label>{{ if eq site.Language.Lang "es" }}Año{{ else }}Year{{ end }}<select name="year"><option value="">{{ if eq site.Language.Lang "es" }}Todos los años{{ else }}All years{{ end }}</option></select></label>
+<label>{{ if eq site.Language.Lang "es" }}Tema de investigación{{ else }}Research topic{{ end }}<select name="topic"><option value="">{{ if eq site.Language.Lang "es" }}Todos los temas{{ else }}All topics{{ end }}</option></select></label>
+<label>{{ if eq site.Language.Lang "es" }}Tipo de publicación{{ else }}Publication type{{ end }}<select name="kind"><option value="">{{ if eq site.Language.Lang "es" }}Todos los tipos{{ else }}All types{{ end }}</option></select></label>
 </div>
-<div class="rp-tools"><label><input type="checkbox" name="awards"> Awards, mentions and nominations only</label><button type="reset">Clear filters</button></div>
+<div class="rp-tools"><label><input type="checkbox" name="awards"> {{ if eq site.Language.Lang "es" }}Solo premios, menciones y nominaciones{{ else }}Awards, mentions and nominations only{{ end }}</label><button type="reset">{{ if eq site.Language.Lang "es" }}Quitar filtros{{ else }}Clear filters{{ end }}</button></div>
 </form>
 <p class="rp-status" role="status" aria-live="polite"></p>
-<p class="rp-empty" hidden>No publications match this combination. Try a broader search or clear the filters.</p>
+<p class="rp-empty" hidden>{{ if eq site.Language.Lang "es" }}No hay resultados. Prueba otra búsqueda o quita los filtros.{{ else }}No publications match this combination. Try a broader search or clear the filters.{{ end }}</p>
 <!-- entries -->
 {{ range $years }}
 <section id="y{{ .Key }}" data-year="{{ .Key }}">
@@ -69,16 +70,16 @@
 {{ $paper := . }}
 <article data-type="{{ with .Params.publication_types }}{{ index . 0 }}{{ end }}" data-doi="{{ .Params.doi }}">
 <div class="rp-meta"><span class="rp-kind">{{ with .Params.publication_types }}{{ index . 0 }}{{ end }}</span>
-{{ range .Params.awards }}<span class="rp-badge">{{ . }}</span>{{ end }}
-{{ if .Params.featured }}<span>Featured</span>{{ end }}</div>
-<h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+{{ range .Params.awards }}<span class="rp-badge">{{ if eq site.Language.Lang "es" }}{{ index site.Data.interfaz . | default . }}{{ else }}{{ . }}{{ end }}</span>{{ end }}
+{{ if .Params.featured }}<span>{{ if eq site.Language.Lang "es" }}Destacada{{ else }}Featured{{ end }}</span>{{ end }}</div>
+<h3><a href="{{ .RelPermalink }}{{ if eq site.Language.Lang "es" }}?lang=es{{ end }}">{{ .Title }}</a></h3>
 <p class="rp-authors">{{ range $i,$a := .Params.authors }}{{ if $i }}, {{ end }}{{ if or (eq $a "admin") (eq $a "Roberto Martinez-Maldonado") }}<strong>Roberto Martinez-Maldonado</strong>{{ else }}{{ $a }}{{ end }}{{ end }}</p>
 <div class="rp-venue">{{ with .Params.publication }}{{ . | markdownify }}{{ end }}</div>
-<div class="rp-topics">{{ range .Params.tags }}<button type="button">{{ . }}</button>{{ end }}</div>
+<div class="rp-topics">{{ range .Params.tags }}<button type="button">{{ if eq site.Language.Lang "es" }}{{ index site.Data.interfaz . | default . }}{{ else }}{{ . }}{{ end }}</button>{{ end }}</div>
 <div class="rp-actions">
 {{ with .Params.url_pdf }}<a href="{{ . }}">PDF</a>{{ else }}{{ with .Resources.GetMatch "*.pdf" }}<a href="{{ .RelPermalink }}">PDF</a>{{ end }}{{ end }}
 {{ with .Params.doi }}<a href="{{ if hasPrefix . "http" }}{{ . }}{{ else }}https://doi.org/{{ . }}{{ end }}">DOI</a>{{ end }}
-{{ range .Params.links }}{{ if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}{{ end }}
+{{ range .Params.links }}{{ if .url }}<a href="{{ .url }}">{{ if eq site.Language.Lang "es" }}{{ index site.Data.interfaz .name | default .name }}{{ else }}{{ .name }}{{ end }}</a>{{ end }}{{ end }}
 {{ with .Resources.GetMatch "cite.bib" }}<a href="{{ .RelPermalink }}" download="{{ $paper.Title | urlize }}.bib">BibTeX</a>{{ end }}
 </div></article>
 {{ end }}
@@ -90,7 +91,8 @@
 (function(){
  const root=document.getElementById('rm-pubs');
  const form=root.querySelector('form'), f=form.elements;
- const labels={'article-journal':'Journal article','paper-conference':'Conference paper',book:'Book or edited proceedings',chapter:'Book chapter',thesis:'Thesis',article:'Preprint',report:'Report'};
+ const es=root.dataset.lang==='es';
+ const labels=es?{'article-journal':'Artículo de revista','paper-conference':'Artículo de congreso',book:'Libro o memorias',chapter:'Capítulo de libro',thesis:'Tesis',article:'Preprint',report:'Informe'}:{'article-journal':'Journal article','paper-conference':'Conference paper',book:'Book or edited proceedings',chapter:'Book chapter',thesis:'Thesis',article:'Preprint',report:'Report'};
  const all=(el,q)=>Array.from(el.querySelectorAll(q));
  const normal=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
  const groups=all(root,'section[data-year]'),rows=[],topics=new Set(),types=new Set();
@@ -103,12 +105,12 @@
     if(href.startsWith('https://doi.org/') && /^Part I/.test(link.textContent))link.textContent='DOI · '+link.textContent;
     if(href.includes('arxiv.org/abs/'))link.textContent='arXiv';
    }
-   const kind=labels[el.dataset.type]||el.dataset.type||'Other';
+   const kind=labels[el.dataset.type]||el.dataset.type||(es?'Otro':'Other');
    types.add(kind);
    el.querySelector('.rp-kind').textContent=kind;
    const badges=all(el,'.rp-badge');
    for(const badge of badges){
-    const nomination=/nomin/i.test(badge.textContent),mention=/mention/i.test(badge.textContent);
+    const nomination=/nomin/i.test(badge.textContent),mention=/mention|mención/i.test(badge.textContent);
     if(nomination||mention)badge.classList.add(nomination?'rp-nom':'rp-mention');
     badge.textContent=(nomination?'☆ ':mention?'◆ ':'★ ')+badge.textContent;
    }
@@ -138,10 +140,10 @@
   }
   for(const g of groups){
    const n=counts.get(g.dataset.year)||0;g.hidden=n===0;
-   g.querySelector('h2 span').textContent=n+(n===1?' publication':' publications');
+   g.querySelector('h2 span').textContent=n+(es?(n===1?' publicación':' publicaciones'):(n===1?' publication':' publications'));
   }
   root.querySelector('.rp-empty').hidden=count!==0;
-  root.querySelector('.rp-status').textContent=count+' of '+rows.length+' publications';
+  root.querySelector('.rp-status').textContent=count+(es?' de ':' of ')+rows.length+(es?' publicaciones':' publications');
  }
  form.onsubmit=e=>e.preventDefault();
  form.oninput=update;form.onchange=update;

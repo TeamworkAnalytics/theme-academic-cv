@@ -26,9 +26,9 @@
 @media(max-width:600px){#tvproject .mast h1{font-size:21px}}
 </style>
 <div id="tvproject">
-<a href="/#projects">← Research projects</a>
+<a href="{{ if eq site.Language.Lang "es" }}/es{{ end }}/#projects">← {{ if eq site.Language.Lang "es" }}Proyectos de investigación{{ else }}Research projects{{ end }}</a>
 {{ $project := . }}
-<div class="mast"><div><h1>{{ .Title }}</h1>{{ with .Params.website }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Project website ↗</a>{{ end }}</div></div>
+<div class="mast"><div><h1>{{ .Title }}</h1>{{ with .Params.website }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ if eq site.Language.Lang "es" }}Sitio del proyecto{{ else }}Project website{{ end }} ↗</a>{{ end }}</div></div>
 {{ with .Params.funding }}<p class="funding">{{ . | markdownify }}</p>{{ end }}
 {{ with .Params.panorama }}<figure class="wide"><a href="{{ partial "research-image.html" (dict "page" $project "src" .src) }}"><img src="{{ partial "research-image.html" (dict "page" $project "src" .src) }}" alt="{{ .alt }}"></a><figcaption>{{ .caption }}</figcaption></figure>{{ end }}
 {{ .Content }}
@@ -37,14 +37,18 @@
 <figure><a href="{{ partial "research-image.html" (dict "page" $project "src" .src) }}"><img src="{{ partial "research-image.html" (dict "page" $project "src" .src) }}" alt="{{ .alt }}"></a><figcaption>{{ .caption }}</figcaption></figure>
 {{ end }}
 </div>{{ end }}
-{{ with .Params.papers }}
-<h2>Selected publications</h2>
-{{ $papers := where site.RegularPages "Section" "publication" }}
+{{ $ids := .Params.papers }}
+{{ if eq site.Language.Lang "es" }}
+  {{ range .Translations }}{{ if eq .Language.Lang "en" }}{{ $ids = .Params.papers }}{{ end }}{{ end }}
+{{ end }}
+{{ with $ids }}
+<h2>{{ if eq site.Language.Lang "es" }}Publicaciones seleccionadas{{ else }}Selected publications{{ end }}</h2>
+{{ $papers := where (index site.Sites 0).RegularPages "Section" "publication" }}
 {{ range . }}
 {{ $doi := . }}
 <div class="paper">
 {{ range first 1 (where $papers "Params.doi" $doi) }}
-<a href="{{ .RelPermalink }}">{{ .Title }}</a>
+<a href="{{ .RelPermalink }}{{ if eq site.Language.Lang "es" }}?lang=es{{ end }}">{{ .Title }}</a>
 <small>{{ .Date.Format "2006" }} · <a href="https://doi.org/{{ $doi }}">DOI ↗</a></small>
 {{ else }}
 <a href="https://doi.org/{{ $doi }}">{{ $doi }} ↗</a>
