@@ -7,17 +7,7 @@
     {{ $routes = merge $routes (dict .RelPermalink $translated $translated .RelPermalink) }}
   {{ end }}
 {{ end }}
-<style>
-#rm-languages{display:inline-flex;align-items:center;flex:none;font:650 .8rem/1.25 system-ui,sans-serif;margin-inline:.35rem;border:1px solid #ac765c85;border-radius:9px;padding:2px;white-space:nowrap;background:#fffaf5;color:#8b3d27}
-#rm-languages a{display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-decoration:none;color:inherit;min-height:30px;min-width:32px}
-#rm-languages a[aria-current]{background:#954329;color:white}
-#rm-languages a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-#rm-languages a:hover{text-decoration:underline}
-:is(.dark,[data-theme="dark"]) #rm-languages{background:#322822;color:#ffc7aa}
-:is(.dark,[data-theme="dark"]) #rm-languages a[aria-current]{background:#f2ad88;color:#391f11}
-#rm-languages.rm-corner{position:fixed;bottom:1rem;right:.55rem;z-index:60;box-shadow:0 2px 10px #0002}
-@media(max-width:760px){#rm-languages a[aria-current]{display:none}#rm-languages{margin-inline:.1rem}}
-</style>
+
 <script>
 (function(){
  const paths={{ $routes }};
@@ -28,46 +18,24 @@
  const labels={{ site.Data.interfaz }};
  function init(){
   const path=location.pathname;
-  if(document.getElementById('rm-languages'))return;
+
   const isPaper=!!document.querySelector('#rm-pubs > article');
   const es=path.startsWith('/es/') || (isPaper && new URLSearchParams(location.search).get('lang')==='es');
-  const language=es?'es':'en';
   const index='/es/publication/';
-  const toggle=document.createElement('div');
-  toggle.id='rm-languages';
-  toggle.setAttribute('role','group');
-  toggle.setAttribute('aria-label',es?'Idioma':'Language');
-  for(const lang of ['en','es']){
-   const a=document.createElement('a');
-   a.textContent=lang.toUpperCase();
-   a.hreflang=a.lang=lang==='es'?'es-MX':'en';
-   a.title=lang==='es'?'Español (México)':'English';
-   a.setAttribute('aria-label',a.title);
-   if(lang===language)a.setAttribute('aria-current','true');
-   function link(){
+  const isLanguageLink=a=>a.hasAttribute('hreflang') || /English|Español/i.test(a.textContent);
+  // Leave navigation to HugoBlox. Individual papers share one URL.
+  if(isPaper){
+   for(const a of document.querySelectorAll('header a[href],nav.navbar a[href]')){
+    if(!isLanguageLink(a) || a.origin!==location.origin)continue;
+    const label=a.textContent.trim();
+    const code=a.getAttribute('hreflang')||'';
     const u=new URL(location.href);
-    if(isPaper){
-     if(lang==='es')u.searchParams.set('lang','es');else u.searchParams.delete('lang');
-    }else if(lang!==language){
-     u.pathname=paths[path] || (lang==='es'?'/es/':'/');
-    }
+    if(/^es/i.test(code)||/Español/i.test(label))u.searchParams.set('lang','es');
+    else if(/^en/i.test(code)||/English/i.test(label))u.searchParams.delete('lang');
+    else continue;
     a.href=u.href;
    }
-   link();window.addEventListener('hashchange',link);
-   toggle.append(a);
   }
-  const bar=document.querySelector('header nav.navbar,nav.navbar,header nav');
-  if(bar)bar.append(toggle);
-  function fit(){
-    if(bar && toggle.parentNode!==bar)bar.append(toggle);
-    toggle.classList.remove('rm-corner');
-    if(!bar || !toggle.offsetWidth || bar.scrollWidth>bar.clientWidth+2 ||
-       toggle.getBoundingClientRect().right>innerWidth || bar.offsetHeight>99){
-      toggle.classList.add('rm-corner');document.body.append(toggle);
-    }
-  }
-  fit();window.addEventListener('resize',fit);
-  if(document.fonts)document.fonts.ready.then(fit);
   if(!es)return;
   document.documentElement.lang='es-MX';
   function translate(el){
@@ -78,7 +46,7 @@
   }
   document.querySelectorAll('header a,header a span,#about h2,#about h3,#about h4,#about a').forEach(translate);
   for(const a of document.querySelectorAll('header a[href],nav.navbar a[href],#about a[href]')){
-   if(a.closest('#rm-languages') || a.origin!==location.origin)continue;
+   if(isLanguageLink(a) || a.origin!==location.origin)continue;
    if(a.pathname.startsWith("/es/es/"))a.pathname=a.pathname.slice(3);
    if(a.pathname==='/' && !a.hash)a.pathname='/es/';
    if(paths[a.pathname] && !a.pathname.startsWith('/es/'))a.pathname=paths[a.pathname];
