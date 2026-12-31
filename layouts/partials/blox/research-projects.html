@@ -31,8 +31,12 @@
 }
 </style>
 <div class="rm-projects">
-<h2>{{ with .wcBlock }}{{ .content.title | default "Current projects" }}{{ else }}Current projects{{ end }}</h2>
-{{ range (where site.RegularPages "Section" "project").ByWeight }}
+<h2>{{ if eq site.Language.Lang "es" }}Proyectos en curso{{ else }}Current projects{{ end }}</h2>
+{{ $projects := where site.RegularPages "Section" "project" }}
+{{ if eq site.Language.Lang "es" }}
+  {{ $projects = $projects | lang.Merge (where (index site.Sites 0).RegularPages "Section" "project") }}
+{{ end }}
+{{ range $projects.ByWeight }}
 {{ if and (eq .Layout "research") (ne .Params.show_on_homepage false) }}
 {{ $p := . }}
 {{ $name := .Params.homepage_title | default .Title }}
@@ -40,8 +44,8 @@
 {{ with .Params.logo }}<a class="rm-logo" href="{{ $p.RelPermalink }}" aria-label="{{ $name }}"><img alt="" src="{{ partial "research-image.html" (dict "page" $p "src" .) }}"></a>{{ end }}
 <div><h3><a href="{{ .RelPermalink }}">{{ $name }}</a></h3>
 {{ with .Params.summary }}<p>{{ . | markdownify }}</p>{{ end }}
-<div class="rm-links"><a href="{{ .RelPermalink }}">Explore project →</a>
-{{ with .Params.website }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Project website ↗</a>{{ end }}</div>
+<div class="rm-links"><a href="{{ .RelPermalink }}">{{ if eq site.Language.Lang "es" }}Ver proyecto{{ else }}Explore project{{ end }} →</a>
+{{ with .Params.website }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ if eq site.Language.Lang "es" }}Sitio del proyecto{{ else }}Project website{{ end }} ↗</a>{{ end }}</div>
 </div></article>
 {{ end }}
 {{ end }}

@@ -3,11 +3,11 @@
 {{ if $home }}{{ $list = first 3 $list }}{{ end }}
 <div class="rm-talks">
 {{ if $home }}
-<h2 class="rt-title">Recent keynotes and international webinars</h2>
+<h2 class="rt-title">{{ if eq site.Language.Lang "es" }}Conferencias magistrales y seminarios web internacionales recientes{{ else }}Recent keynotes and international webinars{{ end }}</h2>
 {{ else }}
-<a class="rt-link" href="{{ "/" | relURL }}#talks">← Recent keynotes and international webinars</a>
-<h1>Keynotes and international webinars</h1>
-<p class="rt-intro">This selection includes keynotes and international webinars on AI in education, learning analytics and human–computer interaction. <a class="rt-link" href="{{ "work-with-me/" | relURL }}">Invite me to speak →</a></p>
+<a class="rt-link" href="{{ site.Home.RelPermalink }}#talks">← {{ if eq site.Language.Lang "es" }}Conferencias magistrales y seminarios web internacionales recientes{{ else }}Recent keynotes and international webinars{{ end }}</a>
+<h1>{{ if eq site.Language.Lang "es" }}Conferencias magistrales y seminarios web internacionales{{ else }}Keynotes and international webinars{{ end }}</h1>
+<p class="rt-intro">{{ if eq site.Language.Lang "es" }}Conferencias y seminarios web sobre IA en la educación, analítica del aprendizaje e interacción humano-computadora.{{ else }}This selection includes keynotes and international webinars on AI in education, learning analytics and human–computer interaction.{{ end }} <a class="rt-link" href="{{ "work-with-me/" | relLangURL }}">{{ if eq site.Language.Lang "es" }}Invítame a dar una conferencia{{ else }}Invite me to speak{{ end }} →</a></p>
 {{ end }}
 {{ $last := "" }}
 {{ range $list }}
@@ -15,14 +15,14 @@
 {{ if and (not $home) (ne $year $last) }}<h2 class="rt-year">{{ $year }}</h2>{{ end }}
 {{ $last = $year }}
 <article>
-<div class="rt-meta"><time datetime="{{ .date }}">{{ if .date_label }}{{ .date_label }}{{ else if eq (len .date) 7 }}{{ dateFormat "January 2006" (printf "%s-01" .date) }}{{ else }}{{ dateFormat "2 January 2006" .date }}{{ end }}</time>
-<span>{{ .type }}</span></div>
+<div class="rt-meta"><time datetime="{{ .date }}">{{ if eq site.Language.Lang "es" }}{{ $dt := .date }}{{ if eq (len $dt) 7 }}{{ $dt = printf "%s-01" $dt }}{{ end }}{{ if .date_label }}{{ .date_label_es | default (replace .date_label "June" "de junio de") }}{{ else }}{{ if gt (len .date) 7 }}{{ dateFormat "2" $dt }} de {{ end }}{{ dateFormat "January" $dt | lower }} de {{ dateFormat "2006" $dt }}{{ end }}{{ else }}{{ if .date_label }}{{ .date_label }}{{ else if eq (len .date) 7 }}{{ dateFormat "January 2006" (printf "%s-01" .date) }}{{ else }}{{ dateFormat "2 January 2006" .date }}{{ end }}{{ end }}</time>
+<span>{{ if eq site.Language.Lang "es" }}{{ if eq .type "Keynote" }}Conferencia magistral{{ else if eq .type "International webinar" }}Seminario web internacional{{ else }}Charla por invitación{{ end }}{{ else }}{{ .type }}{{ end }}</span></div>
 <div><h3>{{ .title }}</h3>
-<p>{{ .event }}{{ with .location }} · {{ . }}{{ end }}</p>
-{{ with .url }}<a class="rt-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">Event ↗</a>{{ end }}
-{{ with .video }}<a class="rt-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">Recording ↗</a>{{ end }}
-{{ with .slides }}<a class="rt-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">Slides ↗</a>{{ end }}</div>
+<p>{{ .event }}{{ with .location }} · {{ if eq site.Language.Lang "es" }}{{ . | replaceRE "Mexico" "México" | replaceRE "Peru" "Perú" | replaceRE "Italy" "Italia" | replaceRE "Spain" "España" | replaceRE "Online" "En línea" }}{{ else }}{{ . }}{{ end }}{{ end }}</p>
+{{ with .url }}<a class="rt-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ if eq site.Language.Lang "es" }}Evento ↗{{ else }}Event ↗{{ end }}</a>{{ end }}
+{{ with .video }}<a class="rt-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ if eq site.Language.Lang "es" }}Grabación ↗{{ else }}Recording ↗{{ end }}</a>{{ end }}
+{{ with .slides }}<a class="rt-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ if eq site.Language.Lang "es" }}Diapositivas ↗{{ else }}Slides ↗{{ end }}</a>{{ end }}</div>
 </article>
 {{ end }}
-{{ if $home }}<a class="rt-link rt-all" href="{{ "talks/" | relURL }}">See all keynotes and international webinars →</a>{{ end }}
+{{ if $home }}<a class="rt-link rt-all" href="{{ "talks/" | relLangURL }}">{{ if eq site.Language.Lang "es" }}Ver todas las conferencias y seminarios web{{ else }}See all keynotes and international webinars{{ end }} →</a>{{ end }}
 </div>
